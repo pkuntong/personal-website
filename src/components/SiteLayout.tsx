@@ -36,23 +36,10 @@ const EmailIcon = ({ className = "" }: IconProps) => (
   </svg>
 );
 
-const LinkedInIcon = ({ className = "" }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M7.2 9.3V18M7.2 6.3a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM11.4 18V9.3h3V11c.4-.9 1.4-1.9 3.1-1.9 2.2 0 3.5 1.4 3.5 4.2V18h-3v-4.1c0-1.3-.5-2.1-1.7-2.1-1 0-1.6.7-1.9 1.4-.1.2-.1.5-.1.9V18h-2.9Z"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 const socialIcons: Record<string, (props: IconProps) => JSX.Element> = {
   X: XIcon,
   GitHub: GitHubIcon,
   Email: EmailIcon,
-  LinkedIn: LinkedInIcon,
 };
 
 const SiteLayout = ({ children }: { children: ReactNode }) => (
@@ -64,7 +51,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => (
             <div className="sidebar-photo-frame">
               <img
                 src="/portrait-fisheye.png"
-                alt="Pau Kuntong"
+                alt="Pau Kuntong profile photo"
                 className="sidebar-photo"
               />
             </div>
