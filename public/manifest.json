@@ -1,26 +1,23 @@
 {
   "name": "Pau Kuntong",
   "short_name": "Pau Kuntong",
-  "description": "Pau Kuntong is a full-stack engineer building calm, native-feeling web products and focused software.",
+  "description": "Pau Kuntong is a full-stack engineer and founder in the Washington, DC area. He builds web and iOS apps, including Wishnest and LivyFlow.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050608",
-  "theme_color": "#050608",
+  "background_color": "#121211",
+  "theme_color": "#121211",
   "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/PK.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/PK.png", 
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "sizes": "1024x1024",
+      "type": "image/png"
     }
   ],
-  "categories": ["portfolio", "developer", "design"],
+  "categories": [
+    "portfolio",
+    "developer",
+    "design"
+  ],
   "lang": "en"
 }

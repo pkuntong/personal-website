@@ -3,56 +3,72 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pau Kuntong</title>
-    <meta name="description" content="Pau Kuntong is a full-stack engineer building calm, native-feeling web products and focused software." />
+    <title>Pau Kuntong — Full-stack Engineer &amp; Founder</title>
+    <meta name="description" content="Pau Kuntong is a full-stack engineer and founder in the Washington, DC area. He builds web and iOS apps, including Wishnest and LivyFlow." />
     <meta name="author" content="Pau Kuntong" />
-    <meta property="og:title" content="Pau Kuntong" />
-    <meta property="og:description" content="Full-stack engineer building calm, native-feeling web products and focused software." />
+    <meta property="og:title" content="Pau Kuntong — Full-stack Engineer &amp; Founder" />
+    <meta property="og:description" content="Pau Kuntong is a full-stack engineer and founder in the Washington, DC area. He builds web and iOS apps, including Wishnest and LivyFlow." />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    
+    <link rel="canonical" href="https://www.paukuntong.xyz/" />
+    <meta property="og:url" content="https://www.paukuntong.xyz/" />
+    <meta property="og:image" content="https://www.paukuntong.xyz/portrait-fisheye.jpg" />
+    <meta property="og:image:alt" content="Cyberpunk portrait of Pau Kuntong" />
+    <meta name="twitter:card" content="summary" />
+
     <!-- PWA Meta Tags -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Pau Kuntong">
-    <meta name="msapplication-TileColor" content="#050608">
-    <meta name="theme-color" content="#050608">
-    
+    <meta name="msapplication-TileColor" content="#121211">
+    <meta name="theme-color" content="#121211">
+
     <!-- Manifest -->
     <link rel="manifest" href="/manifest.json">
-    
+
     <!-- Icons -->
-    <link rel="icon" type="image/png" href="/PK.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/PK.png">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch {
+        // Use the default dark theme when storage is unavailable.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Pau Kuntong — Full-stack engineer &amp; founder. <a href="mailto:hey@paukuntong.xyz">hey@paukuntong.xyz</a></noscript>
     <!-- One-time cleanup for previously registered service workers -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', async () => {
-          const cleanupKey = 'sw-cleanup-v1';
-          if (localStorage.getItem(cleanupKey)) return;
+          try {
+            const cleanupKey = 'sw-cleanup-v1';
+            if (localStorage.getItem(cleanupKey)) return;
 
-          const registrations = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(registrations.map((registration) => registration.unregister()));
+            const registration = await navigator.serviceWorker.getRegistration('/');
+            if (registration?.active?.scriptURL === location.origin + '/sw.js') {
+              await registration.unregister();
+            }
 
-          if ('caches' in window) {
-            const cacheKeys = await caches.keys();
-            await Promise.all(cacheKeys.map((cacheKey) => caches.delete(cacheKey)));
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.filter(key => key.startsWith('pau-kuntong-')).map(key => caches.delete(key)));
+            }
+
+            localStorage.setItem(cleanupKey, 'done');
+          } catch {
+            // Storage may be disabled by browser privacy settings.
           }
-
-          localStorage.setItem(cleanupKey, 'done');
         });
       }
     </script>
-    
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

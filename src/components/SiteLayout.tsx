@@ -1,91 +1,103 @@
-import type { JSX, ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { socialLinks } from "@/data/siteContent";
 
-type IconProps = {
-  className?: string;
-};
+const localTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  hour: "numeric",
+  minute: "2-digit",
+});
 
-const XIcon = ({ className = "" }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M5 5h3.1l4.2 5.6L17.1 5H19l-5.8 6.7L19.5 19h-3.1l-4.5-6-5.2 6H5l6.1-7L5 5Z"
-      fill="currentColor"
-    />
-  </svg>
-);
+function Location() {
+  const [time, setTime] = useState(() => localTime.format());
 
-const GitHubIcon = ({ className = "" }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M12 4.8a7.2 7.2 0 0 0-2.3 14c.4.1.6-.2.6-.4v-1.5c-2.4.5-2.9-1-2.9-1-.4-.9-1-1.2-1-1.2-.8-.5 0-.5 0-.5.9.1 1.4 1 1.4 1 .8 1.3 2 1 2.5.8.1-.6.3-1 .6-1.3-1.9-.2-3.9-.9-3.9-4.2 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.2 0 0 .7-.2 2.4.9a8 8 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.1.2 2 .1 2.2.6.6.9 1.4.9 2.3 0 3.3-2 4-3.9 4.2.3.3.6.8.6 1.6v2.4c0 .2.2.5.6.4A7.2 7.2 0 0 0 12 4.8Z"
-      fill="currentColor"
-    />
-  </svg>
-);
+  useEffect(() => {
+    let timer: number;
+    function tick() {
+      setTime(localTime.format());
+      timer = window.setTimeout(tick, 60000 - (Date.now() % 60000));
+    }
+    tick();
+    return () => window.clearTimeout(timer);
+  }, []);
 
-const EmailIcon = ({ className = "" }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-    <rect x="4" y="6" width="16" height="12" rx="2.2" stroke="currentColor" strokeWidth="1.8" />
-    <path
-      d="m5.5 8 6.5 5 6.5-5"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+  return (
+    <div className="location flex items-center whitespace-nowrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4.25" ry="9.5" />
+        <path d="M2.5 12h19" />
+      </svg>
+      Washington, DC <span>{time}</span>
+    </div>
+  );
+}
 
-const socialIcons: Record<string, (props: IconProps) => JSX.Element> = {
-  X: XIcon,
-  GitHub: GitHubIcon,
-  Email: EmailIcon,
-};
+function ThemeToggle() {
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === "light");
+  const label = light ? "Switch to dark mode" : "Switch to light mode";
+
+  useEffect(() => {
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
+  }, [light]);
+
+  function toggleTheme() {
+    const theme = light ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    setLight(!light);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The toggle still works when storage is blocked.
+    }
+  }
+
+  return (
+    <button className="round-button theme-toggle" onClick={toggleTheme} aria-label={label} title={label}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        {light ? (
+          <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" />
+          </>
+        )}
+      </svg>
+    </button>
+  );
+}
 
 const SiteLayout = ({ children }: { children: ReactNode }) => (
-  <div className="min-h-screen bg-site text-site">
-    <div className="mx-auto max-w-[1520px] px-6 py-8 lg:px-10">
-      <div className="lg:grid lg:grid-cols-[294px_minmax(0,1fr)] lg:gap-8">
-        <aside className="flex flex-col items-start gap-8 lg:sticky lg:top-8 lg:h-[calc(100vh-4rem)] lg:border-r lg:border-site lg:pr-9">
-          <div className="w-full space-y-6 lg:max-w-[14.35rem]">
-            <div className="sidebar-photo-frame">
-              <img
-                src="/portrait-fisheye.png"
-                alt="Pau Kuntong profile photo"
-                className="sidebar-photo"
-              />
-            </div>
-          </div>
+  <div className="site">
+    <header className="flex items-center">
+      <a className="monogram" href="/" aria-label="Pau Kuntong home">
+        <svg width="47" height="32" viewBox="0 0 47 32" aria-hidden="true">
+          <path fill="currentColor" fillRule="evenodd" stroke="none"
+            d="M1 30V2h12a10 10 0 0 1 0 20H8v8zm7-14h4.5a4 4 0 0 0 0-8H8zM24 2h7v11L39 2h8L36.4 15.4 47 30h-8.5L31 18.6V30h-7z" />
+        </svg>
+      </a>
+      <Location />
+      <ThemeToggle />
+    </header>
 
-          <div className="flex gap-3 lg:mt-auto lg:max-w-[14.35rem] lg:pt-8">
-            {socialLinks.map((link) => {
-              const Icon = socialIcons[link.label];
+    <main>{children}</main>
 
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
-                  className="social-dock-item"
-                  aria-label={link.label}
-                  title={link.label}
-                >
-                  {Icon ? <Icon className="h-[18px] w-[18px]" /> : link.label.slice(0, 2)}
-                </a>
-              );
-            })}
-          </div>
-        </aside>
-
-        <main className="mt-12 min-w-0 lg:mt-0 lg:pl-10">
-          {children}
-          <footer className="mt-12 border-t border-site pt-6 text-sm tracking-[-0.02em] text-[color:var(--site-muted)]">
-            Rushing is the enemy of perfection — Rickson Gracie
-          </footer>
-        </main>
-      </div>
-    </div>
+    <footer className="flex items-center justify-between">
+      <nav className="flex items-center" aria-label="Find me online">
+        {socialLinks.map(({ label, href }) => (
+          <a className="flex items-center" key={label} href={href} target="_blank" rel="noreferrer">
+            {label}
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 12.5l9-9m-8 0h8v8" />
+            </svg>
+          </a>
+        ))}
+      </nav>
+      <p className="quote">
+        <q>Rushing is the enemy of perfection.</q> <span>— Rickson Gracie</span>
+      </p>
+    </footer>
   </div>
 );
 
