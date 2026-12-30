@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="Skate an elevated railway through a neon city in the rain, dodging trains.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/barrel-line/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/barrel-line/">
+<meta property="og:title" content="Barrel Line">
+<meta property="og:description" content="Skate an elevated railway through a neon city in the rain, dodging trains.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/barrel-line.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Barrel Line</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f2ec;--red:#e8371c;--cell:#9fd8ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#050505;color:var(--ink);font:500 16px/1.45 Overpass,"Helvetica Neue",Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.pad{position:fixed;inset:0;pointer-events:none;padding:calc(14px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));text-shadow:0 1px 6px #000a}
+#hud .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#dist{font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+#dist small{font-size:20px;font-weight:700;margin-left:3px}
+#spd{font-variant-numeric:tabular-nums;font-size:16px;opacity:.85}
+.btns{display:flex;gap:8px;pointer-events:auto}
+.btns button{width:46px;height:46px;border-radius:50%;border:0;background:#000a;display:grid;place-items:center}
+.btns svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#charge{margin-top:10px;width:min(190px,46vw)}
+#charge i{display:block;height:7px;border-radius:4px;background:#ffffff38;overflow:hidden}
+#charge b{display:block;height:100%;width:100%;background:var(--cell);transform-origin:left}
+#charge.low b{background:var(--red)}
+#charge span{font-size:14px;opacity:.85}
+#toast{position:absolute;left:0;right:0;top:30%;text-align:center;font-weight:900;font-size:26px;opacity:0;transition:opacity .25s}
+#toast.on{opacity:1;transition:none}
+</style>
+<canvas id="view" aria-label="Game view: a teenager riding a board down an elevated railway through a rainy neon city, seen from behind"></canvas>
+<div class="pad" id="hud" hidden>
+  <div class="row">
+    <div>
+      <div id="dist"><span id="dnum">0</span><small>m</small></div>
+      <div id="spd">0 km/h</div>
+      <div id="charge"><i><b id="cbar"></b></i><span>Charge</span></div>
+    </div>
+    <div class="btns">
+      <button id="bsnd" aria-label="Turn sound off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button>
+      <button id="bpause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+</div>
+<style>
+.card{display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#0000 25%,#000000d9 72%)}
+.card>div{max-width:520px;width:100%;pointer-events:auto}
+.card h1{font-weight:900;font-size:clamp(48px,14vw,76px);line-height:.95;letter-spacing:-.02em;margin:0 0 10px}
+.card p{margin:0 0 16px;max-width:40ch}
+.how{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 20px}
+.how dt{font-weight:900}.how dd{margin:0;opacity:.9}
+.go{border:0;background:var(--red);color:#fff;font-weight:900;font-size:20px;line-height:1;padding:19px 28px 16px;border-radius:6px;width:100%;max-width:340px}
+.go:disabled{background:#444}
+.alt{border:0;background:none;padding:14px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.res{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2px 28px;margin:0 0 18px}
+.res b{font-weight:900;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;grid-row:1}
+.res span{font-size:14px;opacity:.85;grid-row:2}
+#best{font-size:15px;opacity:.85;margin:2px 0 0}#best:empty{display:none}
+</style>
+<div class="pad card" id="start"><div>
+  <h1>Barrel Line</h1>
+  <p>The line is closed, but the trains still run. Carve up the glass to get past them, and grab cells to stay charged.</p>
+  <dl class="how">
+    <dt>Drag sideways</dt><dd>Carve up the glass. Let go to drop back.</dd>
+    <dt>Swipe up</dt><dd>Jump carts and barriers</dd>
+    <dt>Swipe down</dt><dd>Duck under fallen pipes</dd>
+  </dl>
+  <button class="go" id="bgo" disabled>Loading tunnel</button>
+  <button class="alt" id="bpick">Change outfit and board</button>
+  <p id="best"></p>
+</div></div>
+<style>
+#pick{background:linear-gradient(#0000 45%,#000000e6 74%)}
+#pick fieldset{border:0;padding:0;margin:0 0 14px}
+#pick legend{font-weight:900;padding:0;margin-bottom:7px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:46px;padding:4px 15px 2px;border:2px solid #ffffff55;border-radius:6px;background:#000a;display:flex;align-items:center;gap:9px}
+.opts button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink);font-weight:700}
+.opts i{width:20px;height:20px;border-radius:50%;margin-top:-2px;box-shadow:0 0 0 1px #8888}
+</style>
+<div class="pad card" id="pick" hidden><div>
+  <fieldset><legend>Outfit</legend><div class="opts" id="olook"></div></fieldset>
+  <fieldset><legend>Board</legend><div class="opts" id="oride"></div></fieldset>
+  <button class="go" id="bdone">Use this look</button>
+</div></div>
+<div class="pad card" id="over" hidden><div>
+  <h1 id="ohead">Signal lost</h1>
+  <p id="owhy"></p>
+  <div class="res"><b id="rs">0</b><span>Score</span><b id="rd">0 m</b><span>Distance</span><b id="rc">0</b><span>Close passes</span></div>
+  <button class="go" id="bagain">Ride again</button><br>
+  <button class="alt" id="bpick2">Change outfit and board</button>
+  <p id="obest" style="margin:12px 0 0;font-size:15px;opacity:.85"></p>
+</div></div>
+<div class="pad card" id="paused" hidden><div>
+  <h1>Paused</h1>
+  <button class="go" id="bres">Keep running</button><br>
+  <button class="alt" id="bquit">End this run</button>
+</div></div>
+
+<script>window.addEventListener('error',e=>{if(/three/.test(e.filename||e.target?.src||''))document.getElementById('bgo').textContent='Could not load. Reload to retry'},true)</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="js/signs.js"></script>
+<script src="assets/rider.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/line.js"></script>
+<script src="js/city.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/rider.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
