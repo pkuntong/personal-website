@@ -3,72 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pau Kuntong — Full-stack Engineer &amp; Founder</title>
-    <meta name="description" content="Pau Kuntong is a full-stack engineer and founder in the Washington, DC area. He builds web and iOS apps, including Wishnest and LivyFlow." />
-    <meta name="author" content="Pau Kuntong" />
-    <meta property="og:title" content="Pau Kuntong — Full-stack Engineer &amp; Founder" />
-    <meta property="og:description" content="Pau Kuntong is a full-stack engineer and founder in the Washington, DC area. He builds web and iOS apps, including Wishnest and LivyFlow." />
-    <meta property="og:type" content="website" />
+    <title>Pau Kuntong</title>
+    <meta name="description" content="Pau Kuntong — full-stack engineer and founder." />
     <link rel="canonical" href="https://www.paukuntong.xyz/" />
+    <meta property="og:title" content="Pau Kuntong" />
+    <meta property="og:description" content="Full-stack engineer and founder." />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.paukuntong.xyz/" />
-    <meta property="og:image" content="https://www.paukuntong.xyz/portrait-fisheye.jpg" />
-    <meta property="og:image:alt" content="Cyberpunk portrait of Pau Kuntong" />
+    <meta property="og:image" content="https://www.paukuntong.xyz/PK.png" />
     <meta name="twitter:card" content="summary" />
-
-    <!-- PWA Meta Tags -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Pau Kuntong">
-    <meta name="msapplication-TileColor" content="#121211">
-    <meta name="theme-color" content="#121211">
-
-    <!-- Manifest -->
-    <link rel="manifest" href="/manifest.json">
-
-    <!-- Icons -->
+    <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/PK.png">
-
-    <script>
-      try {
-        if (localStorage.getItem("theme") === "light") {
-          document.documentElement.dataset.theme = "light";
-        }
-      } catch {
-        // Use the default dark theme when storage is unavailable.
+    <link rel="apple-touch-icon" href="/PK.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --paper: #f7f5ef;
+        --ink: #1e1c1a;
+        --muted: #625f5c;
       }
-    </script>
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #121211;
+          --ink: #f8f6f1;
+          --muted: #a3a29e;
+        }
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-content: center;
+        padding: 1.5rem;
+        box-sizing: border-box;
+        font: 1.0625rem/1.5 system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      h1 {
+        margin: 0 0 .5rem;
+        font-size: 2rem;
+        line-height: 1.2;
+        font-weight: 600;
+        letter-spacing: -.03em;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1.5rem;
+      }
+
+      a {
+        padding: .5rem 0;
+        color: var(--muted);
+        text-underline-offset: .25em;
+      }
+
+      a:hover {
+        color: var(--ink);
+      }
+
+      a:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>Pau Kuntong — Full-stack engineer &amp; founder. <a href="mailto:hey@paukuntong.xyz">hey@paukuntong.xyz</a></noscript>
-    <!-- One-time cleanup for previously registered service workers -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', async () => {
-          try {
-            const cleanupKey = 'sw-cleanup-v1';
-            if (localStorage.getItem(cleanupKey)) return;
-
-            const registration = await navigator.serviceWorker.getRegistration('/');
-            if (registration?.active?.scriptURL === location.origin + '/sw.js') {
-              await registration.unregister();
-            }
-
-            if ('caches' in window) {
-              const keys = await caches.keys();
-              await Promise.all(keys.filter(key => key.startsWith('pau-kuntong-')).map(key => caches.delete(key)));
-            }
-
-            localStorage.setItem(cleanupKey, 'done');
-          } catch {
-            // Storage may be disabled by browser privacy settings.
-          }
-        });
-      }
-    </script>
-
-    <script type="module" src="/src/main.tsx"></script>
+    <main>
+      <h1>Pau Kuntong</h1>
+      <nav aria-label="Links">
+        <a href="https://github.com/pkuntong">GitHub</a>
+        <a href="https://x.com/gnotnuk">X</a>
+        <a href="mailto:hey@paukuntong.xyz">hey@paukuntong.xyz</a>
+      </nav>
+    </main>
   </body>
 </html>
