@@ -1,0 +1,23 @@
+{
+  "name": "Pau Kuntong",
+  "short_name": "Pau Kuntong",
+  "description": "Full-stack engineer & founder. I build apps, games, websites, and other software with AI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121211",
+  "theme_color": "#121211",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/PK.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ],
+  "categories": [
+    "portfolio",
+    "developer",
+    "design"
+  ],
+  "lang": "en"
+}
