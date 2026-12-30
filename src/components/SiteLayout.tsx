@@ -83,7 +83,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => (
 
     <main>{children}</main>
 
-    <footer className="flex items-center justify-between">
+    <footer>
       <nav className="flex items-center" aria-label="Find me online">
         {socialLinks.map(({ label, href }) => (
           <a className="flex items-center" key={label} href={href} target="_blank" rel="noreferrer">
@@ -94,9 +94,6 @@ const SiteLayout = ({ children }: { children: ReactNode }) => (
           </a>
         ))}
       </nav>
-      <p className="quote">
-        <q>Rushing is the enemy of perfection.</q> <span>— Rickson Gracie</span>
-      </p>
     </footer>
   </div>
 );
