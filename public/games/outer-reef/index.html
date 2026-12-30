@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="Get towed into giant waves, ride the barrel and outrun the whitewater.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/outer-reef/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/outer-reef/">
+<meta property="og:title" content="Outer Reef">
+<meta property="og:description" content="Get towed into giant waves, ride the barrel and outrun the whitewater.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/outer-reef.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Outer Reef</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Bowlby+One&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+/* One palette in both themes: it is a daylight scene. */
+:root{color-scheme:dark;--deep:#062f3b;--deep2:#0b4552;--foam:#f3fbf9;--sun:#ffcf33;--ink:#06222b;--soft:#b9d9dc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--deep);color:var(--foam);font:500 16px/1.4 Barlow,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1;margin:0}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Outer Reef game view"></canvas>
+
+<style>
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#menu>*{pointer-events:auto}
+#menu header{padding:26px 20px 0;text-shadow:0 2px 18px rgba(4,30,40,.45)}
+#menu h1{font-size:clamp(46px,13.5vw,92px)}
+#menu header p{margin:8px 0 0;font-size:18px;font-weight:600;max-width:24em}
+.sheet{background:var(--deep);padding:18px 20px 20px;width:100%}
+.in{max-width:760px;margin:auto}
+#spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#spots button{text-align:left;padding:10px 11px 11px;border-radius:12px;background:var(--deep2);min-height:92px;display:flex;flex-direction:column;justify-content:space-between;transition:background .15s,color .15s}
+#spots b{display:block;font-weight:700;font-size:16px;line-height:1.1}
+#spots .big{font-size:clamp(22px,7vw,32px);display:block;margin:7px 0 4px}
+#spots small{font-size:13px;color:var(--soft);line-height:1.15}
+#spots [aria-pressed=true]{background:var(--foam);color:var(--ink)}
+#spots [aria-pressed=true] small{color:#35606a}
+#about{margin:12px 0 14px;font-size:16px;min-height:2.8em;color:var(--foam)}
+.go{width:100%;min-height:58px;border-radius:14px;background:var(--sun);color:var(--ink);font-family:"Bowlby One",Impact,sans-serif;font-size:21px}
+.go:active{transform:translateY(2px)}
+.go:disabled{opacity:.65}
+#menu .best{margin:10px 0 0;font-size:14px;color:var(--soft);text-align:center}
+@media(min-width:700px) and (max-height:560px){#menu header{padding-top:16px}#menu h1{font-size:44px}#about{min-height:0;margin:8px 0}#menu{flex-direction:row;align-items:stretch}#menu header{flex:1}#menu .sheet{width:min(400px,50%);padding:14px 16px;overflow:auto;display:flex;flex-direction:column;justify-content:center}#menu .sheet>*{width:100%}#spots button{min-height:0}.over .sheet{padding-block:12px}}
+</style>
+<main id="menu">
+  <header><h1>Outer Reef</h1><p>Tow in, find the barrel, get out before it shuts.</p></header>
+  <div class="sheet"><div class="in">
+    <div id="spots" role="group" aria-label="Choose a break"></div>
+    <p id="about"></p>
+    <button class="go" id="go" disabled>Loading the swell</button>
+    <p class="best" id="best"></p>
+  </div></div>
+</main>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px rgba(3,28,38,.75),0 0 14px rgba(3,28,38,.4)}
+#hud .tl{position:absolute;left:18px;top:14px}
+#score{font-size:36px;font-variant-numeric:tabular-nums}
+#mult{font-weight:700;font-size:18px;color:var(--sun);min-height:1.4em}
+#hud .tr{position:absolute;right:12px;top:12px;display:flex;gap:6px;pointer-events:auto}
+.ic{width:46px;height:46px;border-radius:50%;background:rgba(6,47,59,.55);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;fill:none;stroke:var(--foam);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#stats{position:absolute;left:18px;bottom:16px;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+#stats span{font-size:28px;font-family:"Bowlby One",Impact,sans-serif;font-weight:400}
+#gap{position:absolute;right:18px;bottom:22px;width:116px;text-align:right;font-weight:700;font-size:14px}
+#gap i{display:block;height:8px;border-radius:4px;background:rgba(6,47,59,.55);margin-top:5px;position:relative;overflow:hidden}
+#gap i::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--foam);transform-origin:left;transform:scaleX(var(--g,1))}
+#gap.hot i::after{background:#ff5b3a}
+#toast{position:absolute;left:16px;right:16px;top:19%;text-align:center}
+#toast .big{font-size:clamp(28px,8.4vw,50px)}
+#toast p{margin:6px 0 0;font-weight:700;font-size:20px;color:var(--sun)}
+#toast.pop{animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.72);opacity:0}}
+#hint{position:absolute;left:24px;right:24px;bottom:92px;text-align:center;font-weight:600;font-size:18px;text-wrap:balance}
+#stick{position:fixed;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:2px solid rgba(243,251,249,.5);background:rgba(6,47,59,.18);pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:rgba(243,251,249,.85)}
+#under{display:none}#hud{transition:opacity .12s}#hud.gone{opacity:0}#hud::after{content:"";position:fixed;inset:auto 0 0 0;height:150px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(2,22,32,.38))}
+#edge{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 30px rgba(243,251,249,.85)}
+</style>
+<div id="edge"></div>
+<section id="hud" hidden>
+  <div class="tl"><div id="score" class="big">0</div><div id="mult"></div></div>
+  <div class="tr">
+    <button class="ic" id="bcam" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.4"/></svg></button>
+    <button class="ic" id="bsnd" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path id="sndw" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+    <button class="ic" id="bpause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+  </div>
+  <div id="toast" aria-live="polite"><div class="big"></div><p></p></div>
+  <div id="hint"></div>
+  <div id="stats"><span id="mph">0</span> mph<br><i id="ft" style="font-style:normal">0</i> ft face</div>
+  <div id="gap">Whitewater<i></i></div>
+</section>
+<div id="stick" hidden><i></i></div>
+<div id="under"></div>
+
+<style>
+.over{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
+.over .sheet{padding-top:22px}
+.over h2{font-size:clamp(30px,9vw,46px)}
+.over .why{margin:6px 0 14px;font-size:17px;color:var(--soft)}
+#final{font-size:clamp(48px,17vw,84px);color:var(--sun);font-variant-numeric:tabular-nums}
+#res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 18px;padding:0}
+#res div{font-size:14px;color:var(--soft);line-height:1.2}
+#res b{display:block;font-size:22px;color:var(--foam);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}
+.alt{min-height:58px;border-radius:14px;background:var(--deep2);font-weight:700;font-size:17px}
+</style>
+<section class="over" id="over" hidden><div class="sheet"><div class="in">
+  <h2 id="otitle"></h2><p class="why" id="owhy"></p>
+  <div id="final" class="big"></div>
+  <div id="res"></div>
+  <div class="two"><button class="alt" id="omenu">Breaks</button><button class="go" id="again">Paddle back out</button></div>
+</div></div></section>
+<section class="over" id="paused" hidden><div class="sheet"><div class="in">
+  <h2>Paused</h2><p class="why">In water view, slide up to climb and down to drop, left to stall and right to tuck. The camera button switches views.</p>
+  <div class="two"><button class="alt" id="pmenu">Breaks</button><button class="go" id="resume">Keep surfing</button></div>
+</div></div></section>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
