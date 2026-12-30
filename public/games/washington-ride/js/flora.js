@@ -1,0 +1,21 @@
+// Trees grown and shaded in Blender (see credits): leaf sprays as folded cards, trunks as tubes, sky visibility baked per corner.
+import { THREE } from './core.js';
+const DC = window.DC; export const VAR = [['maple0', 'maple1'], ['oak0', 'oak1'], ['ginkgo0'], ['cherry0'], ['spruce0'], ['shrub0']], TREE = {}, LEAF = [];
+export async function load(low, tick) {
+  const [txt, im] = await Promise.all([fetch('data/trees.json').then(r => r.text()), fetch('data/leaves.webp').then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }))]);
+  const b = await DC.unpack(txt), ab = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), n = new DataView(ab).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 4, n))), at = 4 + n;
+  for (const h of head) { const o = {}; for (const part of ['leaf', 'wood']) { const q = h[part]; if (!q) continue; const g = new THREE.BufferGeometry(), v = q.v, p = new Uint16Array(ab.slice(at + q.p, at + q.p + v * 6)), m = new Int8Array(ab, at + q.q, v * 3), P = new Float32Array(v * 3), N = new Int8Array(v * 4); for (let i = 0; i < v; i++) for (let j = 0; j < 3; j++) { P[i * 3 + j] = p[j * v + i] * q.s + q.lo[j]; N[i * 4 + j] = m[j * v + i]; }
+    g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(ab.slice(at + q.x, at + q.x + q.i * 2)), 1));
+    if (part === 'leaf') { const u = new Uint8Array(ab, at + q.u, v * 2), U = new Uint8Array(v * 2); for (let i = 0; i < v; i++) { U[i * 2] = u[i]; U[i * 2 + 1] = u[v + i]; } g.setAttribute('uv', new THREE.BufferAttribute(U, 2, true)); g.setAttribute('ao', new THREE.BufferAttribute(new Uint8Array(ab.slice(at + q.a, at + q.a + v)), 1, true)); }
+    else { const u = new Uint16Array(ab.slice(at + q.u, at + q.u + v * 4)), U = new Float32Array(v * 2), C = new Uint8Array(v * 4), c = h.n[0] === 'c' ? [90, 70, 64] : h.n[0] === 's' ? [91, 74, 60] : [122, 113, 101]; for (let i = 0; i < v; i++) { U[i * 2] = u[i] / 512; U[i * 2 + 1] = u[v + i] / 512; C[i * 4] = c[0]; C[i * 4 + 1] = c[1]; C[i * 4 + 2] = c[2]; C[i * 4 + 3] = 104; } g.setAttribute('uvm', new THREE.BufferAttribute(U, 2)); g.setAttribute('color2', new THREE.BufferAttribute(C, 4, true)); }
+    o[part] = g; } const [nm, lod] = h.n.split('_'); (TREE[nm] ??= [])[+lod] = o; }
+  const S = low ? 256 : 512, c = document.createElement('canvas'); c.width = S * 7; c.height = S * 2; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height); im.close();
+  for (let k = 0; k < 7; k++) { const a = x.getImageData(k * S, 0, S, S).data, m = x.getImageData(k * S, S, S, S).data, D = new Uint8Array(S * S * 4); for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const s = (j * S + i) * 4, d = ((S - 1 - j) * S + i) * 4; D[d] = a[s]; D[d + 1] = a[s + 1]; D[d + 2] = a[s + 2]; D[d + 3] = m[s]; } LEAF.push(leafTex(D, S)); }
+  tick?.();
+}
+// smaller copies keep the same leaf cover, so crowns don't thin out with distance
+function leafTex(D, S) {
+  const mips = [{ data: D, width: S, height: S }], cov = (d, k) => { let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] * k > 107) n++; return n / (d.length / 4); }, want = cov(D, 1);
+  for (let s = S / 2, p = D; s >= 1; s /= 2) { const d = new Uint8Array(s * s * 4), P = s * 2; for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) for (let q = 0; q < 4; q++) d[(j * s + i) * 4 + q] = (p[(j * 2 * P + i * 2) * 4 + q] + p[(j * 2 * P + i * 2 + 1) * 4 + q] + p[((j * 2 + 1) * P + i * 2) * 4 + q] + p[((j * 2 + 1) * P + i * 2 + 1) * 4 + q] + 2) >> 2; p = d; const e = d.slice(); if (s > 2) { let lo = .5, hi = 5; for (let r = 0; r < 12; r++) { const k = (lo + hi) / 2; cov(d, k) < want ? lo = k : hi = k; } for (let i = 3; i < e.length; i += 4) e[i] = Math.min(255, d[i] * lo); } mips.push({ data: e, width: s, height: s }); }
+  const t = new THREE.DataTexture(D, S, S); t.mipmaps = mips; t.generateMipmaps = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t;
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-page="ride"><head><meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="Cycle the real streets of Washington, DC, on a guided tour or anywhere you like.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/washington-ride/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/washington-ride/">
+<meta property="og:title" content="Ride a bike through Washington">
+<meta property="og:description" content="Cycle the real streets of Washington, DC, on a guided tour or anywhere you like.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/washington-ride.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Ride a bike through Washington</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8fa9bd">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--pan:rgba(16,22,27,.72);--sun:#ffc94d;--l:max(24px,env(safe-area-inset-left,0px));--b:max(22px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;overflow:hidden;background:#8fa9bd;color:var(--ink);font:400 16px/1.45 Overpass,"Segoe UI",Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+.sh{text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 14px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="fly">
+<canvas id="c" tabindex="-1" aria-label="Washington, DC, from a bike"></canvas>
+<style>
+#load{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#6f93b1,#c9d5da 62%,#a9b7b4);transition:opacity .8s;z-index:9}#load.off{opacity:0;pointer-events:none}
+#load div{text-align:center;padding:0 24px}#load h1{font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1.02;margin:0 0 20px;color:#14242f;letter-spacing:-.02em;text-wrap:balance}
+#load p{margin:0;color:#14242f;font-weight:600}#load i{display:block;width:min(300px,70vw);height:6px;margin:0 auto 14px;background:rgba(20,36,47,.2);border-radius:3px;overflow:hidden}#load b{display:block;height:100%;background:#b8232a;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+</style>
+<div id="load"><div><h1>Ride a bike through Washington</h1><i><b id="bar"></b></i><p id="ltx" role="status">Laying out the streets</p></div></div>
+<style>
+#hud,#tours,#pauseb{transition:opacity .4s}.fly #hud,.map #hud,.photo #hud,.map #tours,.photo #tours,.photo #pauseb,.map #pauseb{opacity:0;pointer-events:none;visibility:hidden}
+#mapb{position:fixed;left:var(--l);bottom:var(--b);width:126px;height:126px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.75),0 6px 22px rgba(0,0,0,.35)}#mini{width:126px;height:126px;display:block;border-radius:50%}
+#wh{position:fixed;left:calc(var(--l) + 144px);bottom:calc(var(--b) + 36px);max-width:min(400px,48vw)}#st{display:block;font-weight:700;font-size:21px;line-height:1.15}#at{font-size:15px;font-weight:600}
+#sp{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:var(--b);font-weight:600}#spd{font-weight:800;font-size:42px;line-height:1;margin-right:6px;font-variant-numeric:tabular-nums}
+#cap{position:fixed;left:50%;bottom:calc(var(--b) + 6px);transform:translateX(-50%);max-width:min(480px,40vw);padding:10px 16px 9px;border-radius:10px;background:var(--pan);text-align:center;font-weight:400;opacity:0;transition:opacity .4s;pointer-events:none;text-wrap:balance}#cap.on{opacity:1}#cap b{color:var(--sun);font-weight:700}
+#card{position:fixed;left:var(--l);top:max(24px,env(safe-area-inset-top,0px));max-width:min(430px,70vw);opacity:0;transition:opacity .7s;pointer-events:none}#card.on{opacity:1}#tt{font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:0 0 8px;text-wrap:balance;letter-spacing:-.01em}#td{margin:0;font-weight:600;font-size:17px}
+#tours{position:fixed;right:max(80px,calc(env(safe-area-inset-right,0px) + 80px));top:max(18px,env(safe-area-inset-top,0px));display:flex;gap:8px}
+.btn{height:44px;padding:2px 16px 0;border-radius:22px;background:var(--pan);font-weight:600}.btn:hover,#pauseb:hover{background:rgba(16,22,27,.92)}
+#pauseb{position:fixed;right:max(24px,env(safe-area-inset-right,0px));top:max(18px,env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;background:var(--pan)}#pauseb::before{content:"";position:absolute;left:16px;top:14px;width:12px;height:16px;border-inline:4px solid #fff}
+.paused #tours,.paused #pauseb,.paused #card,.paused #cap{opacity:0;visibility:hidden}
+#photox{display:none;position:fixed;right:24px;top:18px}.photo #photox{display:block;opacity:.0}.photo:hover #photox,.photo #photox:focus-visible{opacity:1}
+@media(max-width:720px){#mapb,#mini{width:96px;height:96px}#wh{left:calc(var(--l) + 110px);bottom:calc(var(--b) + 22px);max-width:44vw}#st{font-size:17px}#at{font-size:14px}#spd{font-size:32px}#cap{bottom:calc(var(--b) + 112px);max-width:88vw;width:max-content}#card{top:76px;max-width:84vw}#td{font-size:16px}}
+</style>
+<div id="hud"><button id="mapb" type="button" aria-label="Open the city map"><canvas id="mini" width="252" height="252"></canvas></button><div id="wh" class="sh"><span id="st"></span><span id="at"></span></div><div id="sp" class="sh"><span id="spd">0</span>mph</div></div>
+<div id="card" class="sh" aria-live="polite"><h2 id="tt"></h2><p id="td"></p></div>
+<div id="cap" role="status"></div>
+<div id="tours"><button id="next" class="btn" type="button" hidden>Next stop</button><button id="tour" class="btn" type="button" aria-pressed="false">Take the tour</button></div>
+<button id="pauseb" type="button" aria-label="Pause"></button><button id="photox" class="btn" type="button">Done</button>
+<style>
+#tags,#maph{display:none}.map #tags,.map #maph{display:block}#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .25s}.tag.on{opacity:1;pointer-events:auto}.tag span{position:absolute;left:0;bottom:26px;transform:translateX(-50%);white-space:nowrap;padding:6px 11px 4px;border-radius:6px;background:rgba(22,27,31,.82);font-weight:600;font-size:15px}.tag:hover span,.tag:focus-visible span{background:#b8232a}.tag::before{content:"";position:absolute;left:-1px;bottom:4px;width:2px;height:22px;background:#fff}.tag::after{content:"";position:absolute;left:-4px;bottom:-3px;width:8px;height:8px;border-radius:50%;background:#fff}
+#maph{position:fixed;left:var(--l);bottom:var(--b);max-width:min(430px,80vw);font-weight:600;font-size:17px}#maph p{margin:0 0 12px}
+</style>
+<div id="tags" hidden></div><div id="maph" class="sh"><p>Choose a place, or click any street to land there. Scroll to come closer, drag to move.</p><button id="backb" class="btn" type="button">Back to the bike</button></div>
+<style>
+#menu{position:fixed;inset:0;display:flex;gap:28px;padding:max(28px,env(safe-area-inset-top,0px)) 24px 24px var(--l);background:linear-gradient(90deg,rgba(10,14,17,.93),rgba(10,14,17,.72) 60%,rgba(10,14,17,.35));opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:5}#menu.on{opacity:1;visibility:visible}
+#nav{width:216px;flex:none;display:flex;flex-direction:column;gap:2px}#nav button{height:46px;padding:3px 18px 0;border-radius:10px;text-align:left;font-size:19px;font-weight:600}#nav button:hover,#nav button[aria-current=true]{background:rgba(255,255,255,.14)}
+#panel{width:min(560px,100%);overflow-y:auto;padding:0 16px 20px 6px;touch-action:pan-y;overscroll-behavior:contain}#panel h2{font-size:30px;font-weight:800;line-height:1.1;margin:8px 0 18px}#panel p{margin:0 0 14px;max-width:62ch}.note{color:#c3ccd1;font-size:15px}
+.row{display:grid;grid-template-columns:138px minmax(0,1fr);gap:8px 16px;align-items:start;padding:9px 0}.lab{font-weight:600;padding-top:11px}.row .note{margin:6px 0 0}.seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:11px;background:rgba(255,255,255,.13)}.seg button{min-height:40px;padding:3px 14px 0;border-radius:8px;font-weight:600}.seg button[aria-pressed=true]{background:#f4f1ea;color:#14181b}
+input[type=range]{width:min(280px,100%);height:44px;margin:0;accent-color:var(--sun);vertical-align:middle}output{margin-left:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0;align-items:center}.keys dt{text-align:right;font-weight:600}.keys dd{margin:0}kbd{display:inline-block;min-width:30px;padding:4px 9px 2px;margin-left:5px;border-radius:7px;background:#f4f1ea;color:#14181b;font:700 14px/1.4 Overpass,Arial;text-align:center}
+.finds{list-style:none;margin:0;padding:0}.finds button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px}.finds button:hover{background:rgba(255,255,255,.12)}.finds b,.finds span{display:block}.finds span{color:#c9d1d5;font-size:15px}.finds li:not(.got) b{color:#aab4b9;font-weight:600}
+@media(max-width:720px){#menu{flex-direction:column;gap:12px;background:rgba(10,14,17,.93)}#nav{width:100%;flex-direction:row;flex-wrap:wrap}#nav button{font-size:16px;height:44px;padding:3px 12px 0}#panel{flex:1;padding-left:0}.row{grid-template-columns:1fr}.lab{padding-top:0}}
+</style>
+<div id="menu" role="dialog" aria-label="Paused" inert><nav id="nav"><button id="ride" type="button">Ride on</button><button type="button" data-s="tour">City tour</button><button type="button" data-s="map">City map</button><button type="button" data-s="photo">Photo</button><button type="button" data-s="finds">Finds</button><button type="button" data-s="settings">Settings</button><button type="button" data-s="controls">Controls</button><button type="button" data-s="credits">Credits</button></nav><section id="panel"></section></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script src="js/shared.js"></script><script src="js/kit.js"></script>
+<script type="module" src="js/app.js"></script>
+</body></html>
