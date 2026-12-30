@@ -4,8 +4,8 @@
   "description": "Full-stack engineer & founder. I build apps, games, websites, and other software with AI.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#121211",
-  "theme_color": "#121211",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "orientation": "portrait-primary",
   "icons": [
     {

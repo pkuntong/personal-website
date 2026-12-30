@@ -1,39 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import { socialLinks } from "@/data/siteContent";
 
-const localTime = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/New_York",
-  hour: "numeric",
-  minute: "2-digit",
-});
-
-function Location() {
-  const [time, setTime] = useState(() => localTime.format());
-
-  useEffect(() => {
-    let timer: number;
-    function tick() {
-      setTime(localTime.format());
-      timer = window.setTimeout(tick, 60000 - (Date.now() % 60000));
-    }
-    tick();
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  return (
-    <div className="location flex items-center whitespace-nowrap">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <circle cx="12" cy="12" r="9.5" />
-        <ellipse cx="12" cy="12" rx="4.25" ry="9.5" />
-        <path d="M2.5 12h19" />
-      </svg>
-      Washington, DC <span>{time}</span>
-    </div>
-  );
-}
-
 function ThemeToggle() {
-  const [light, setLight] = useState(() => document.documentElement.dataset.theme === "light");
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme !== "dark");
   const label = light ? "Switch to dark mode" : "Switch to light mode";
 
   useEffect(() => {
@@ -68,34 +38,40 @@ function ThemeToggle() {
   );
 }
 
-const SiteLayout = ({ children }: { children: ReactNode }) => (
-  <div className="site">
-    <header className="flex items-center">
-      <a className="monogram" href="/" aria-label="Pau Kuntong home">
-        <svg width="47" height="32" viewBox="0 0 47 32" aria-hidden="true">
-          <path fill="currentColor" fillRule="evenodd" stroke="none"
-            d="M1 30V2h12a10 10 0 0 1 0 20H8v8zm7-14h4.5a4 4 0 0 0 0-8H8zM24 2h7v11L39 2h8L36.4 15.4 47 30h-8.5L31 18.6V30h-7z" />
-        </svg>
-      </a>
-      <Location />
-      <ThemeToggle />
-    </header>
+export default function SiteLayout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <div className="site">
+      <header className="container-width">
+        <a className="brand" href="/" aria-label="Pau Kuntong home">
+          <svg width="36" height="26" viewBox="0 0 47 32" aria-hidden="true">
+            <path fill="currentColor" fillRule="evenodd" stroke="none"
+              d="M1 30V2h12a10 10 0 0 1 0 20H8v8zm7-14h4.5a4 4 0 0 0 0-8H8zM24 2h7v11L39 2h8L36.4 15.4 47 30h-8.5L31 18.6V30h-7z" />
+          </svg>
+          <span>Pau Kuntong</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</a>
+          <a href="/games" aria-current={pathname.startsWith("/games") ? "page" : undefined}>Games</a>
+        </nav>
+        <ThemeToggle />
+      </header>
 
-    <main>{children}</main>
+      <main>{children}</main>
 
-    <footer>
-      <nav className="flex items-center" aria-label="Find me online">
-        {socialLinks.map(({ label, href }) => (
-          <a className="flex items-center" key={label} href={href} target="_blank" rel="noreferrer">
-            {label}
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3.5 12.5l9-9m-8 0h8v8" />
-            </svg>
-          </a>
-        ))}
-      </nav>
-    </footer>
-  </div>
-);
-
-export default SiteLayout;
+      <footer className="container-width">
+        <span>© {new Date().getFullYear()} Pau Kuntong</span>
+        <nav aria-label="Find me online">
+          {socialLinks.map(({ label, href }) => (
+            <a key={label} href={href} target="_blank" rel="noreferrer">
+              {label}
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 12.5l9-9m-8 0h8v8" />
+              </svg>
+            </a>
+          ))}
+        </nav>
+      </footer>
+    </div>
+  );
+}
