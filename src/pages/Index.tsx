@@ -1,4 +1,4 @@
-import Contact from "@/components/Contact";
+import AppGrid from "@/components/AppGrid";
 import GameGrid from "@/components/GameGrid";
 import Location from "@/components/Location";
 import SiteLayout from "@/components/SiteLayout";
@@ -10,7 +10,6 @@ const Index = () => (
       <Location />
       <h1>Full-stack engineer <em>&amp; founder</em></h1>
       <p>I build apps, games, and websites with AI.</p>
-      <Contact />
     </section>
 
     <div className="skyline">
@@ -18,6 +17,19 @@ const Index = () => (
         <span>Ride through DC →</span>
       </a>
     </div>
+
+    <section className="featured container-width" aria-labelledby="apps-title">
+      <div className="section-heading">
+        <h2 id="apps-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            {[3, 14].flatMap(x => [3, 14].map(y => <rect key={x + "-" + y} x={x} y={y} width="7" height="7" rx="2" />))}
+          </svg>
+          Featured apps
+        </h2>
+        <a href="/apps">All apps <span aria-hidden="true">→</span></a>
+      </div>
+      <AppGrid featured />
+    </section>
 
     <section className="featured container-width" aria-labelledby="featured-title">
       <div className="section-heading">

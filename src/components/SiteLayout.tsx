@@ -1,3 +1,4 @@
+import Contact from "./Contact";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { socialLinks } from "@/data/siteContent";
@@ -48,10 +49,10 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
             <path fill="currentColor" fillRule="evenodd" stroke="none"
               d="M1 30V2h12a10 10 0 0 1 0 20H8v8zm7-14h4.5a4 4 0 0 0 0-8H8zM24 2h7v11L39 2h8L36.4 15.4 47 30h-8.5L31 18.6V30h-7z" />
           </svg>
-          <span>Pau Kuntong</span>
         </a>
         <nav aria-label="Main">
           <a href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</a>
+          <a href="/apps" aria-current={pathname === "/apps" ? "page" : undefined}>Apps</a>
           <a href="/games" aria-current={pathname.startsWith("/games") ? "page" : undefined}>Games</a>
         </nav>
         <ThemeToggle />
@@ -61,6 +62,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
 
       <footer className="container-width">
         <span>© {new Date().getFullYear()} Pau Kuntong</span>
+        <Contact />
         <nav aria-label="Find me online">
           {socialLinks.map(({ label, href }) => (
             <a key={label} href={href} target="_blank" rel="noreferrer">

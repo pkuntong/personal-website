@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apps by Pau Kuntong</title>
+    <meta name="description" content="Explore Pau Kuntong’s iOS apps and games on the App Store." />
+    <meta name="author" content="Pau Kuntong" />
+    <meta property="og:title" content="Apps by Pau Kuntong" />
+    <meta property="og:description" content="Explore Pau Kuntong’s iOS apps and games on the App Store." />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://www.paukuntong.xyz/apps" />
+    <meta property="og:url" content="https://www.paukuntong.xyz/apps" />
+    <meta property="og:image" content="https://www.paukuntong.xyz/PK.png" />
+    <meta property="og:image:alt" content="PK logo" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pau Kuntong">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/PK.png">
+
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {
+        // Use the default light theme when storage is unavailable.
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-LGEiWaOM.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C_lt1qbQ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Pau Kuntong — Full-stack engineer &amp; founder. <a href="mailto:hey@paukuntong.xyz">hey@paukuntong.xyz</a></noscript>
+    <!-- One-time cleanup for previously registered service workers -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
+          try {
+            const cleanupKey = 'sw-cleanup-v1';
+            if (localStorage.getItem(cleanupKey)) return;
+
+            const registration = await navigator.serviceWorker.getRegistration('/');
+            if (registration?.active?.scriptURL === location.origin + '/sw.js') {
+              await registration.unregister();
+            }
+
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.filter(key => key.startsWith('pau-kuntong-')).map(key => caches.delete(key)));
+            }
+
+            localStorage.setItem(cleanupKey, 'done');
+          } catch {
+            // Storage may be disabled by browser privacy settings.
+          }
+        });
+      }
+    </script>
+
+  </body>
+</html>

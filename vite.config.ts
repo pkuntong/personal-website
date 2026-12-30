@@ -23,6 +23,11 @@ const gamesPages = (): Plugin => {
     },
     closeBundle() {
       const home = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+      const appsPage = home
+        .replaceAll("Pau Kuntong — Full-stack Engineer &amp; Founder", "Apps by Pau Kuntong")
+        .replaceAll("Full-stack engineer &amp; founder. I build apps, games, websites, and other software with AI.", "Explore Pau Kuntong’s iOS apps and games on the App Store.")
+        .replaceAll('https://www.paukuntong.xyz/"', 'https://www.paukuntong.xyz/apps"');
+      fs.writeFileSync(path.join(outDir, "apps/index.html"), appsPage);
       const title = "Games by Pau Kuntong";
       const description = "Browser games built with AI. Play them on a computer or a phone.";
       const url = "https://www.paukuntong.xyz/games";
