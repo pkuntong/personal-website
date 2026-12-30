@@ -2,7 +2,9 @@ export type Game = {
   title: string;
   description: string;
   href: string;
-  cover: string;
+  cover?: string;
+  poster?: "motocross" | "desert";
+  genre?: string;
   external?: boolean;
   featured?: boolean;
 };
@@ -15,7 +17,7 @@ const game = (slug: string, title: string, description: string, featured = false
   cover: `/games/covers/${slug}.webp`,
 });
 
-// Each game is a self-contained page in public/games/<slug>/.
+// Local games live in public/games/<slug>/. External games launch their original hosted builds.
 export const games: Game[] = [
   game("the-last-toll", "The Last Toll", "A small knight, a flooded ruin and three bosses between you and a cursed bell.", true),
   game("tephra", "Tephra", "Ride a plywood board down an erupting volcano with a wall of ash behind you.", true),
@@ -33,6 +35,22 @@ export const games: Game[] = [
     href: "https://bikearoundyangon.com/",
     cover: "/games/covers/yangon-ride.webp",
     external: true,
+  },
+  {
+    "title": "Redline MX",
+    "description": "Race a motocross bike across a rugged dirt circuit through jumps, ruts and high-speed corners.",
+    "href": "https://redline-mx-sierra-72.paukuntong.chatgpt.site",
+    "poster": "motocross",
+    "genre": "Motocross racing",
+    "external": true
+  },
+  {
+    "title": "Dustline",
+    "description": "A cinematic desert action game set around a remote outpost. Take on missions across a hostile landscape.",
+    "href": "https://dustline-outpost-07.paukuntong.chatgpt.site",
+    "poster": "desert",
+    "genre": "Tactical action",
+    "external": true
   },
 ];
 

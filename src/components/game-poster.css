@@ -1,0 +1,50 @@
+/* Durable typographic covers for hosted games without a local screenshot. */
+.game-poster {
+  aspect-ratio: 1200 / 630;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.05rem, 2.4vw, 1.8rem);
+  color: #fff7ea;
+  background: #242222;
+}
+.game-poster--motocross {
+  background:
+    repeating-linear-gradient(138deg, transparent 0 13px, #ffc27509 13px 15px),
+    radial-gradient(ellipse at 85% 5%, #f2a15e 0%, transparent 43%),
+    linear-gradient(145deg, #b02a21 0%, #64231c 45%, #231812 100%);
+}
+.game-poster--desert {
+  background:
+    repeating-linear-gradient(155deg, transparent 0 18px, #f4d3990c 18px 20px),
+    radial-gradient(ellipse at 90% 8%, #b29e66 0%, transparent 45%),
+    linear-gradient(145deg, #7e6840 0%, #433a2a 48%, #1c1c18 100%);
+}
+.game-poster__genre {
+  font-size: .7rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: .13em;
+  opacity: .9;
+}
+.game-poster__title {
+  font-size: clamp(1.8rem, 3.4vw, 3.7rem);
+  line-height: .98;
+  font-weight: 800;
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+  margin-top: .4rem;
+  max-width: 94%;
+}
+.game-poster__action {
+  align-self: flex-start;
+  color: #fff7ea;
+  border-top: 1px solid #fff7ea80;
+  padding-top: .45rem;
+  margin-top: .8rem;
+  font-size: .8rem;
+  font-weight: 600;
+}
