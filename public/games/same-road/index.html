@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="Drive home through rain and fog from midnight to 6 AM. Something is off.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/same-road/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/same-road/">
+<meta property="og:title" content="Same Road">
+<meta property="og:description" content="Drive home through rain and fog from midnight to 6 AM. Something is off.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/same-road.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Same Road</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f1ede4;--dim:#b9b3a7;--sign:#0b6b46}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#07080a;color:var(--ink);font:16px/1.45 Overpass,"Highway Gothic",Arial,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.big{background:var(--sign);border:2px solid #f1ede4;border-radius:10px;font-weight:800;font-size:19px;padding:13px 26px 11px;min-height:52px;cursor:pointer;box-shadow:0 6px 30px #000a}
+.big:active{transform:translateY(1px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Night driving game view"></canvas>
+<style>
+#fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:max(5vh,28px) 20px max(4vh,22px);background:linear-gradient(#0008,#0000 32%,#0000 55%,#000b)}
+#start h1{font-size:clamp(44px,13vw,76px);font-weight:800;line-height:1;margin:0;letter-spacing:-.02em;text-shadow:0 2px 30px #000}
+#start p{margin:8px 0 0;color:#e4dfd4;text-shadow:0 1px 8px #000}
+.form{display:grid;gap:14px;justify-items:center;width:100%;max-width:340px}
+.form label{font-size:15px}
+#plate{display:block;margin:5px auto 0;width:210px;height:58px;text-align:center;text-transform:uppercase;font-weight:800;font-size:30px;letter-spacing:.06em;background:#ece9df;color:#1b2b55;border:3px solid #1b2b55;border-radius:9px;user-select:text;-webkit-user-select:text}
+@media(orientation:landscape){#start{flex-direction:row;align-items:flex-end;text-align:left;background:linear-gradient(90deg,#0009,#0000 35%,#0000 55%,#000c)}#start>div{align-self:flex-start}.form{max-width:300px;text-align:center;gap:9px}#plate{height:50px}}
+#paints{display:flex;gap:6px}
+#paints button{width:44px;height:44px;border-radius:50%;border:3px solid #fff5;cursor:pointer}
+#paints button[aria-pressed=true]{border-color:#fff}
+.hint{font-size:14px;color:var(--dim)!important}
+</style>
+<div id="fade"></div>
+<main id="start">
+  <div><h1>Same Road</h1><p>It’s midnight. Get home by six.</p></div>
+  <form class="form" id="form">
+    <label>Your license plate<input id="plate" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" value="HOME 24"></label>
+    <div id="paints" role="group" aria-label="Car color"></div>
+    <button class="big" id="go">Drive home</button>
+    <p class="hint">Drag to steer, pull down to brake.<br>On a keyboard: arrow keys. Sound on is better.</p>
+  </form>
+</main>
+<style>
+#cap{position:fixed;left:50%;top:24.5%;transform:translateX(-50%);width:max-content;max-width:min(88vw,520px);text-align:center;font-size:18px;line-height:1.35;font-weight:600;text-shadow:0 1px 3px #000,0 0 14px #000;opacity:0;transition:opacity .22s;padding:7px 12px 5px;border-radius:9px;background:#0007;pointer-events:none}
+#mute{position:fixed;right:10px;top:10px;min-width:44px;height:44px;padding:0 12px;border:0;border-radius:22px;background:#0009;font-size:14px;cursor:pointer}
+@media(orientation:landscape){#cap{top:12%;left:37%;max-width:44vw}}
+.card{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px;background:#000b}
+#end{justify-content:flex-end;padding-bottom:max(7vh,36px);background:linear-gradient(#0000 20%,#000c 70%)}
+.card h2{font-size:clamp(34px,9vw,52px);line-height:1.05;margin:0;font-weight:800}
+.card p{margin:0;max-width:34ch;font-size:17px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.alt{background:#000a}
+</style>
+<div id="cap" role="status"></div>
+<button id="mute" hidden>Mute</button>
+<section class="card" id="dead" hidden><h2 id="dt"></h2><p id="dp"></p><button class="big" id="again">Wake up</button></section>
+<section class="card" id="end" hidden><h2>6:00 AM</h2><p id="ep"></p><div class="row"><button class="big" id="replay">Drive again</button><button class="big alt" id="copy">Copy my result</button></div></section>
+<section class="card" id="err" hidden><h2>Can’t start the engine</h2><p>This game needs 3D graphics (WebGL 2). Try a newer browser or turn on hardware acceleration.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="shaders.js"></script>
+<script src="world.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body></html>

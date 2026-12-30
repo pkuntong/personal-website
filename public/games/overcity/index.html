@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="First-person downhill mountain biking on a ridge under an upside-down city.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/overcity/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/overcity/">
+<meta property="og:title" content="Overcity">
+<meta property="og:description" content="First-person downhill mountain biking on a ridge under an upside-down city.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/overcity.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Overcity</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b2733">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--clay:#e39a55;--red:#c3242c;--shade:rgba(14,20,26,.78);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:linear-gradient(#27303a 0 24%,#4f86c6 25%,#7fa9c9 46%,#5c8a2c 47%,#3b611b);color:var(--ink);font:600 19px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c,#pad{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#c{opacity:0;transition:opacity .9s}.ready #c{opacity:1}
+.v{display:none;position:fixed;inset:0;padding:calc(20px + var(--t)) calc(20px + var(--r)) calc(24px + var(--b)) calc(20px + var(--l));pointer-events:none;flex-direction:column}
+[data-mode=title] #title,[data-mode=load] #title,[data-mode=play] #hud,[data-mode=pause] #paused,[data-mode=over] #over{display:flex}
+.v button,.v .hit{pointer-events:auto}
+button{font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;border:0;border-radius:14px;min-height:56px;padding:0 26px;background:rgba(255,255,255,.16);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}button.p{background:var(--red);font-size:26px;min-height:64px}button:active{transform:scale(.97)}
+h1{font-weight:700;font-size:clamp(64px,21vw,128px);line-height:.86;letter-spacing:-.015em}
+.sh{text-shadow:0 1px 3px rgba(0,0,0,.55),0 3px 22px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body data-mode="load">
+<canvas id="c" aria-label="View over the handlebars"></canvas><div id="pad"></div>
+<style>
+#title{justify-content:space-between}#title p{max-width:15em;font-size:23px;margin-top:12px}
+#title .f{display:grid;gap:12px;width:min(100%,420px);align-self:center;text-align:center}#load,#tb{min-height:1.3em}
+#title .btns{display:none;gap:12px}.ready #title .btns{display:grid;grid-template-columns:minmax(0,1fr) auto}.ready #load{display:none}
+</style>
+<section id="title" class="v"><div class="sh"><h1>Overcity</h1><p>One ridge, a city overhead, and a rider in red you have to catch.</p></div>
+<div class="f"><div id="load" class="sh" role="status">Loading</div><div class="btns"><button id="go" class="p">Ride</button><button id="snd" aria-pressed="true"><span id="sndt">Sound on</span></button></div><div id="tb" class="sh">Drag to steer. Tap to hop.</div></div></section>
+<style>
+#hud .top{display:flex;justify-content:space-between;align-items:flex-start}#score{font-size:58px;font-weight:700;line-height:.9;font-variant-numeric:tabular-nums}.nums{display:flex;align-items:baseline;gap:12px}.u{font-size:22px;font-weight:500}.u b{font-weight:700;font-variant-numeric:tabular-nums}#gap{font-size:20px;margin-top:6px}
+#gap::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #fff;margin-right:8px}
+#pause{width:52px;min-height:52px;padding:0;background:var(--shade);display:grid;place-items:center}#pause i{width:16px;height:20px;border:solid #fff;border-width:0 5px}
+#feed{margin-top:9vh;display:grid;gap:4px;justify-items:center;font-size:30px;font-weight:700}#feed div{animation:up 1.9s both}#feed b{color:#ffc98a;margin-left:10px}
+@keyframes up{0%{opacity:0;transform:translateY(14px) scale(.9)}12%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
+#hint{position:absolute;left:20px;right:20px;top:44%;display:grid;gap:6px;justify-items:center;text-align:center;font-size:25px;opacity:0;transition:opacity .5s}#hint.on{opacity:1}
+</style>
+<section id="hud" class="v"><div class="top"><div class="sh"><div class="nums"><span id="score">0</span><span class="u"><b id="spd">0</b> km/h</span></div><div id="gap"></div></div><button id="pause" aria-label="Pause"><i></i></button></div><div id="feed" class="sh" aria-live="polite"></div>
+<div id="hint" class="sh"><span>Drag left or right to steer</span><span>Pull down to brake, or to drift in a corner</span><span>Tap to hop</span></div></section>
+<style>
+#paused,#over{justify-content:flex-end;align-items:center;background:linear-gradient(transparent 12%,rgba(12,18,24,.82) 62%)}.box{width:min(100%,420px);display:grid;gap:12px}
+.cr{font-weight:500;font-size:15px;opacity:.75;text-align:center}.box h2{font-size:44px;line-height:1;font-weight:700}#rs{font-size:104px;line-height:.82;font-weight:700;font-variant-numeric:tabular-nums}#rb{color:#ffc98a;font-size:22px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 10px}dt{font-weight:500;font-size:17px;opacity:.85}dd{font-size:27px;font-weight:700;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-height:520px){#rs{font-size:60px}h1{font-size:64px}#feed{margin-top:2vh}.box{gap:6px}}
+</style>
+<section id="paused" class="v"><div class="box"><h2>Paused</h2><button id="resume" class="p">Keep riding</button><div class="two"><button id="restart">Start over</button><button id="home">Quit run</button></div><p class="cr" id="perf"></p><p class="cr">People and animals from Microsoft Rocketbox, trees from ez-tree, both under the MIT licence.</p></div></section>
+<section id="over" class="v"><div class="box"><h2 id="why"></h2><div id="rs">0</div><div id="rb"></div><dl><div><dt>Distance</dt><dd id="rd"></dd></div><div><dt>Riders caught</dt><dd id="rc"></dd></div><div><dt>Top speed</dt><dd id="rv"></dd></div></dl><button id="again" class="p">Ride again</button></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="js/main.js"></script>
+</body></html>

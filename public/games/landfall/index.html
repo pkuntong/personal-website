@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="Hold a shelled city street against an alien invasion, or sit back and watch the war.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/landfall/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/landfall/">
+<meta property="og:title" content="Landfall">
+<meta property="og:description" content="Hold a shelled city street against an alien invasion, or sit back and watch the war.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/landfall.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Landfall</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4eadb;--dim:#c9b9a4;--fire:#ff9d4a;--cold:#7fdcff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#120c0b;color:var(--ink);font:500 17px/1.4 "Saira Condensed","Arial Narrow",sans-serif;touch-action:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid var(--fire);outline-offset:3px}
+.scr{position:fixed;inset:0;display:none;z-index:5}
+[data-s=title] #title,[data-s=pause] #pause,[data-s=over] #over,[data-s=watch] #film{display:flex}
+#title{flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(20px,calc(5*var(--vw,1vw)),64px);background:linear-gradient(to top,rgba(14,8,7,.86),rgba(14,8,7,.28) 42%,transparent 66%)}
+h1{font-size:clamp(76px,calc(17*var(--vw,1vw)),190px);line-height:.8;font-weight:800;letter-spacing:-.025em;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+#title p{max-width:27em;margin:18px 0 22px;font-size:clamp(17px,calc(2*var(--vw,1vw)),21px);color:var(--ink);text-shadow:0 1px 8px #000}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.go{background:var(--fire);color:#1c0d05;font-weight:800;font-size:22px;padding:11px 30px;border-radius:3px}
+.go:hover{background:#ffb571}
+.alt{border:1.5px solid rgba(244,234,219,.55);font-weight:600;font-size:20px;padding:11px 24px;border-radius:3px;background:rgba(20,12,10,.35)}
+.alt:hover{background:rgba(244,234,219,.16)}
+.txt{color:var(--dim);font-size:17px;padding:0 10px}
+.txt:hover{color:var(--ink)}
+#best{color:var(--dim);font-size:16px}
+#keys{margin-top:16px;color:var(--dim);font-size:15px}
+#cr{margin-top:12px;max-width:44em;color:var(--dim);font-size:14px}#cr summary{cursor:pointer;min-height:32px;width:max-content}
+#pause,#over{flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(22px,calc(8*var(--vw,1vw)),120px);background:rgba(16,9,8,.62);gap:18px}
+#pause h2,#over h2{font-size:clamp(46px,calc(9*var(--vw,1vw)),96px);line-height:.88;font-weight:800;letter-spacing:-.02em}
+#over p{max-width:26em;font-size:20px}
+#stats{display:flex;flex-wrap:wrap;gap:8px 34px}
+#stats b{display:block;font-size:42px;line-height:1;font-weight:800;color:var(--fire)}
+#stats span{color:var(--dim);font-size:16px}
+#pause label{display:flex;gap:14px;align-items:center;font-size:19px}
+input[type=range]{width:min(calc(46*var(--vw,1vw)),240px);height:44px;accent-color:var(--fire)}
+#film{align-items:flex-end;justify-content:space-between;padding:18px}
+#film button{background:rgba(16,9,8,.5);padding:8px 18px;border-radius:3px;font-size:18px;font-weight:600}
+#load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,calc(5*var(--vw,1vw)),64px);background:radial-gradient(120% 70% at 62% 78%,#8a3d18 0,#3b1a12 38%,#120c0b 78%);transition:opacity .9s,visibility .9s}
+#load.done{opacity:0;visibility:hidden}
+#load p{margin:18px 0 14px;font-size:19px;color:var(--dim)}
+#bar{height:5px;background:rgba(244,234,219,.2);width:min(100%,460px);overflow:hidden}
+#bar i,#hp i,#line i,#boss i{display:block;height:100%;width:100%;background:var(--fire);transform-origin:0 50%;transform:scaleX(0)}
+.hud{position:fixed;z-index:3;display:none;pointer-events:none;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+[data-s=play] .hud{display:block}
+#top{top:max(10px,env(safe-area-inset-top));left:14px;width:min(calc(42*var(--vw,1vw)),250px)}
+#top div,#bl div.b{height:6px;background:rgba(10,6,5,.55);overflow:hidden}
+#top small,#bl small{display:flex;justify-content:space-between;font-size:16px;font-weight:600}
+#boss{top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(calc(30*var(--vw,1vw)),340px);opacity:0;transition:opacity .4s;text-align:center;font-weight:600;font-size:16px}
+#boss.on{opacity:1}#boss div{height:6px;background:rgba(10,6,5,.55)}#boss i{background:var(--cold)}
+#bl{left:18px;bottom:18px;width:min(calc(38*var(--vw,1vw)),230px)}
+#br{right:22px;bottom:16px;text-align:right}
+#br b{font-size:58px;line-height:.86;font-weight:800;font-variant-numeric:tabular-nums}
+#br p{font-size:17px;font-weight:600}
+#radio{left:50%;bottom:15%;transform:translateX(-50%);width:min(calc(86*var(--vw,1vw)),560px);text-align:center;font-size:19px;line-height:1.3;opacity:0;transition:opacity .3s}
+#radio.on{opacity:1}#radio b{color:var(--fire);font-weight:600;margin-right:.45em}
+#banner{left:0;right:0;top:21%;text-align:center;opacity:0}
+#banner h2{font-size:clamp(44px,calc(8*var(--vw,1vw)),92px);line-height:.9;font-weight:800;letter-spacing:-.02em}
+#banner p{font-size:clamp(17px,calc(2.2*var(--vw,1vw)),22px)}
+#banner.on{animation:ban 4.4s both}
+@keyframes ban{0%{opacity:0;transform:scale(1.12)}9%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+#x{left:50%;top:var(--cy,50%);--g:8px}
+#x i{position:absolute;background:#fff6ea;box-shadow:0 0 3px #000}
+#x i:nth-child(1),#x i:nth-child(2){width:2px;height:8px;left:-1px}#x i:nth-child(1){bottom:var(--g)}#x i:nth-child(2){top:var(--g)}
+#x i:nth-child(3),#x i:nth-child(4){height:2px;width:8px;top:-1px}#x i:nth-child(3){right:var(--g)}#x i:nth-child(4){left:var(--g)}
+#x i:nth-child(5){width:2px;height:2px;left:-1px;top:-1px}
+#x.hot i{background:#ff7d5c}
+#hm{left:50%;top:var(--cy,50%);width:30px;height:30px;margin:-15px;opacity:0}
+#hm svg{width:100%;height:100%;stroke:#fff;stroke-width:2.4;fill:none}#hm[data-k="1"] svg{stroke:var(--fire)}#hm[data-k="2"] svg{stroke:#ff4a30;stroke-width:3.4}
+#dirs{left:50%;top:var(--cy,50%)}
+.threat{top:var(--cy,50%);margin-top:-26px;width:32px;height:52px;opacity:0;transition:opacity .15s}
+.threat svg{width:100%;height:100%;fill:none;stroke:var(--cold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #000)}
+.threat.near svg{stroke:#ff5a3a}
+#tl{left:6px}#tr{right:6px}
+#dirs i{position:absolute;left:-46px;top:-150px;width:92px;height:300px;background:radial-gradient(60% 9% at 50% 4%,rgba(255,60,30,.95),transparent)}
+#touch{position:fixed;inset:0;z-index:4;display:none}
+#stick{position:fixed;left:96px;bottom:150px;opacity:.5;width:116px;height:116px;margin:0 0 -58px -58px;border-radius:50%;border:2px solid rgba(244,234,219,.35);background:rgba(20,12,10,.18)}
+#stick.held{opacity:1;margin:-58px 0 0 -58px}
+#stick.run{border-color:var(--fire)}
+#hint{position:absolute;left:16px;right:16px;bottom:300px;display:flex;justify-content:space-between;gap:24px;opacity:0;transition:opacity .4s;pointer-events:none;font-size:18px;line-height:1.25;font-weight:600;text-shadow:0 1px 6px #000}
+#hint span{max-width:9.5em}#hint span+span{text-align:right}#hint.on{opacity:1}
+#nub{transform:translate(-50%,-50%);position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:rgba(244,234,219,.5)}
+#touch button{position:absolute;border-radius:50%;background:rgba(20,12,10,.42);border:1.5px solid rgba(244,234,219,.45);display:grid;place-items:center;touch-action:none}
+#touch svg{width:54%;height:54%;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#touch button.on{background:rgba(255,157,74,.55)}
+#bFire{width:88px;height:88px;right:26px;bottom:92px;background:rgba(190,70,25,.5)!important}#bFire.on{background:rgba(255,120,50,.85)!important}
+#bAim{width:58px;height:58px;right:124px;bottom:112px}
+#bRocket{width:60px;height:60px;right:28px;bottom:194px}
+#bStrike{width:60px;height:60px;right:102px;bottom:186px}
+#bCrouch{width:52px;height:52px;right:120px;bottom:46px}
+#bReload{width:52px;height:52px;right:52px;bottom:28px}
+#bPause{width:46px;height:46px;right:12px;top:max(10px,env(safe-area-inset-top))}
+#bRocket i{position:absolute;right:-3px;top:-3px;min-width:22px;height:22px;border-radius:11px;background:var(--fire);color:#1c0d05;font:800 15px/22px "Saira Condensed",sans-serif;font-style:normal}
+#bStrike.wait{opacity:.6}#bStrike.wait::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:conic-gradient(rgba(255,157,74,.6) calc(var(--p)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%);mask:radial-gradient(closest-side,transparent 86%,#000 88%)}
+@media(pointer:coarse){[data-s=play] #touch{display:block}#keys{display:none}#br{right:auto;left:18px;bottom:62px;text-align:left}#br b{font-size:44px}#br p{display:none}#radio{bottom:auto;top:15%}#bl{bottom:14px}}
+html.tch.short #banner{top:14%}html.tch.short #radio{top:9%}html.tch.short #bFire{bottom:64px}html.tch.short #bAim{bottom:84px}html.tch.short #bRocket{bottom:162px}html.tch.short #bStrike{bottom:154px}html.tch.short #bCrouch{bottom:18px;right:126px}html.tch.short #bReload{bottom:6px;right:58px}html.tch.short #boss{width:calc(26*var(--vw,1vw))}html.tch.short #hint{bottom:auto;top:36%}html.tch.short #stick{bottom:116px}
+html.tch.up #top{width:calc(calc(100*var(--vw,1vw)) - 88px)}html.tch.up #boss{top:50px;left:14px;transform:none;width:calc(calc(100*var(--vw,1vw)) - 88px);text-align:left}html.tch.up #radio{top:96px;font-size:17px;width:calc(calc(100*var(--vw,1vw)) - 32px)}html.tch.up #banner{top:92px}html.tch.up #banner h2{font-size:42px}html.tch.up #bFire{width:92px;height:92px;right:18px;bottom:74px}html.tch.up #bAim{width:62px;height:62px;right:122px;bottom:66px}html.tch.up #bRocket{width:62px;height:62px;right:33px;bottom:180px}html.tch.up #bStrike{width:62px;height:62px;right:108px;bottom:146px}html.tch.up #bCrouch{width:50px;height:50px;right:128px;bottom:8px}html.tch.up #bReload{width:50px;height:50px;right:62px;bottom:14px}html.tch.up #bl{left:16px;bottom:12px;width:min(calc(44*var(--vw,1vw)),190px)}html.tch.up #br{left:16px;bottom:52px}html.tch.up #br b{font-size:38px}html.tch.up #stick{left:88px;bottom:168px}html.tch.up .threat{width:38px;height:62px;margin-top:-31px}html.tch.up #title{padding-bottom:28px}html.tch.up #over,html.tch.up #pause{padding:24px}
+html.short h1{font-size:80px}html.short #title p{margin:10px 0 14px}html.short #pause,html.short #over{gap:10px}html.short #pause h2,html.short #over h2{font-size:44px}html.short #stats b{font-size:30px}
+@media(prefers-reduced-motion:reduce){#banner.on{animation-duration:4.4s}#load{transition:none}}
+html.tch.short #top{width:min(calc(30*var(--vw,1vw)),250px)}html.tch.short #boss{width:calc(28*var(--vw,1vw))}
+html.tch.short #br{left:auto;right:206px;bottom:12px;text-align:right}html.tch.short #radio{top:52px;font-size:17px}html.tch.short #banner{top:44px}html.tch.short #banner h2{font-size:46px}
+html.tch.short #hint{right:204px;top:43%}html.tch.short #hint span+span{transform:translateY(66px)}html.tch.short #stick{left:104px;bottom:116px}
+#stage{position:fixed;inset:0;overflow:hidden}
+html.turn #stage{inset:auto;left:100%;top:0;width:var(--W);height:var(--H);transform-origin:0 0;transform:rotate(90deg)}
+#bTurn{width:46px;height:46px;right:66px;top:max(10px,env(safe-area-inset-top));display:none!important}html.tall #bTurn{display:grid!important}html.tch.up #top,html.tch.up #boss{width:calc(100*var(--vw,1vw) - 142px)}
+#turn{display:none}html.tall #turn{display:block}
+.save{display:none}.save.on{display:block}.save[disabled]{opacity:.6}
+</style>
+</head>
+<body data-s="load">
+<div id="stage">
+<canvas id="c"></canvas>
+<div id="load"><h1>Landfall</h1><p>Loading the front line <span id="pc">0%</span></p><div id="bar"><i></i></div></div>
+<section id="title" class="scr"><h1>Landfall</h1><p>The ship arrived nine days ago. One avenue still stands between it and the people getting out. Hold it.</p>
+<div class="row"><button class="go" id="go">Join the line</button><button class="alt" id="watch">Watch the war</button><button class="alt" id="turn">Turn sideways</button><button class="txt save">Save video</button><button class="txt snd">Sound on</button><span id="best"></span></div>
+<div id="keys">WASD move, Shift sprint, mouse aim and fire, right button to sight, C crouch, R reload, G rocket, F airstrike</div>
+<details id="cr"><summary>Credits</summary>Aliens, walker, ship, tank, aircraft, rifle and city modelled in Blender for this game. Soldier: Vanguard by T. Choonyung, with creature motion, from Mixamo. Fire and smoke sheets: Babylon.js Assets, CC BY 4.0. Explosion layer: Godot TPS demo, Linietsky and Calabró, CC BY 3.0. Sky: Poly Haven, CC0. Engine: three.js.</details></section>
+<div class="hud" id="top"><small><span>The line</span><span id="lt">100%</span></small><div id="line"><i></i></div></div>
+<div class="hud" id="boss">Walker<div><i></i></div></div>
+<div class="hud" id="banner"><h2></h2><p></p></div>
+<div class="hud" id="radio"><b></b><span></span></div>
+<div class="hud" id="bl"><small><span id="who"></span><span>Kills <span id="kills">0</span></span></small><div class="b" id="hp"><i></i></div></div>
+<div class="hud" id="br"><b id="am">40</b><p>Rockets <span id="rk">4</span>, airstrike <span id="st">Ready</span></p></div>
+<div class="hud threat" id="tl"><svg viewBox="0 0 24 40"><path d="M18 4L6 20l12 16"/></svg></div><div class="hud threat" id="tr"><svg viewBox="0 0 24 40"><path d="M6 4l12 16L6 36"/></svg></div><div class="hud" id="dirs"></div><div class="hud" id="x"><i></i><i></i><i></i><i></i><i></i></div><div class="hud" id="hm"><svg viewBox="0 0 30 30"><path d="M3 3l8 8M27 3l-8 8M3 27l8-8M27 27l-8-8"/></svg></div>
+<div id="touch"><div id="stick"><div id="nub"></div></div><div id="hint"><span>Left thumb moves. Push far to sprint.</span><span>Right thumb aims. You fire on target.</span></div>
+<button id="bFire" aria-label="Fire"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 2 5 2 8v8h-4v-8c0-3 0-5 2-8zM8.500 21h7"/></svg></button>
+<button id="bAim" aria-label="Aim down sights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg></button>
+<button id="bRocket" aria-label="Fire rocket"><svg viewBox="0 0 24 24"><path d="M14 4c3-1 6-1 6-1s0 3-1 6l-8 8-4-4zM7 13l-3 1 2-4 4-1M11 17l-1 3 4-2 1-4M6 18l-3 3"/></svg><i>4</i></button>
+<button id="bStrike" aria-label="Call airstrike"><svg viewBox="0 0 24 24"><path d="M12 2l1.500 7 8 5v2l-8-2.500V18l2.500 2v1.500L12 20.500 8 21.500V20l2.500-2v-4.500l-8 2.500v-2l8-5z"/></svg></button>
+<button id="bCrouch" aria-label="Crouch"><svg viewBox="0 0 24 24"><path d="M5 8l7 7 7-7M5 19h14"/></svg></button>
+<button id="bReload" aria-label="Reload"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg></button>
+<button id="bTurn" aria-label="Turn the screen"><svg viewBox="0 0 24 24"><rect x="8" y="2.500" width="8" height="13" rx="1.500"/><path d="M4 14c0 4 3 6.500 7 6.500h7M15.500 17.500l3 3-3 3"/></svg></button>
+<button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<section id="pause" class="scr"><h2>Holding fire</h2><label>Look speed <input id="sens" type="range" min=".4" max="2.2" step=".05" value="1"></label><div class="row"><button class="go" id="resume">Back to the line</button><button class="alt" id="restart">Restart</button><button class="txt" id="auto">Auto-fire on</button><button class="txt snd">Sound on</button><button class="txt" id="quit">Leave</button></div></section>
+<section id="over" class="scr"><h2 id="oT"></h2><p id="oS"></p><div id="stats"><div><b id="k1"></b><span>your kills</span></div><div><b id="k2"></b><span>aliens stopped</span></div><div><b id="k3"></b><span>soldiers lost</span></div><div><b id="k4"></b><span>wave reached</span></div></div><div class="row"><button class="go" id="again">Fight again</button><button class="alt" id="oHome">Title screen</button></div></section>
+<section id="film" class="scr"><button id="wBack">Back</button><button class="save">Save video</button><button id="wNext">Next shot</button></section>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

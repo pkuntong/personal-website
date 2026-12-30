@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="A quiet dusk drive from Kalay up the Chin Hills to Hakha, Myanmar.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/kalay-to-hakha/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/kalay-to-hakha/">
+<meta property="og:title" content="Kalay to Hakha">
+<meta property="og:description" content="A quiet dusk drive from Kalay up the Chin Hills to Hakha, Myanmar.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/kalay-to-hakha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Kalay to Hakha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff;--deep:#12291d;--red:#d8321f;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:400 16px/1.4 Padauk,"Noto Sans Myanmar",system-ui,sans-serif;overscroll-behavior:none;word-spacing:-.14em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:fixed;inset:0;z-index:9;background:linear-gradient(#24503a,#12291d 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 13vh;transition:opacity .8s}
+#load.gone{opacity:0;pointer-events:none}
+#load svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:62vh}
+#load h1{position:relative;font-size:clamp(40px,12vw,84px);line-height:1.05;margin:0 0 10px;font-weight:700;text-wrap:balance}
+#load p{position:relative;margin:0 0 22px;font-size:18px;max-width:34em}
+#bar{position:relative;height:6px;border-radius:3px;background:#ffffff33;max-width:520px;overflow:hidden}#fill{height:100%;width:0;background:var(--gold)}
+</style>
+<canvas id="c" aria-label="3D drive from Kalay to Hakha"></canvas>
+<div id="load"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0,190 L40,150 80,172 130,96 170,132 214,60 262,118 300,84 345,140 400,104V300H0Z" fill="#1d4531"/><path d="M0,240 L52,196 96,222 150,160 205,204 252,150 310,206 356,178 400,214V300H0Z" fill="#183a29"/></svg>
+<h1>Kalay to Hakha</h1><p id="msg">124 miles, from the valley up into the Chin Hills.</p><div id="bar"><div id="fill"></div></div></div>
+<style>
+.ui{position:fixed;opacity:0;transition:opacity .8s .3s;text-shadow:0 1px 2px #000a,0 0 14px #0007}.ready.awake .ui{opacity:1}body:not(.awake) #dash,body:not(.awake) #tools{pointer-events:none}.ready #place{opacity:1}
+#place{left:16px;top:66px;right:16px;pointer-events:none}
+#place h2{margin:0;font-size:clamp(32px,8.5vw,46px);line-height:1.08;font-weight:700}#my{font-size:20px;line-height:1.7;display:block;font-weight:700}#my:empty{display:none}#note{margin:2px 0 0;font-size:16px;max-width:22em}
+#place.in h2,#place.in #my,#place.in #note{animation:up 7s both}#place.in #note{animation-delay:.15s}@keyframes up{0%{opacity:0;transform:translateY(10px)}10%,84%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+#dash{left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(#0b1a1200,#0b1a1266 40%,#0b1a12c4)}
+#row{display:flex;align-items:flex-end;gap:10px;justify-content:space-between;max-width:1100px;margin:0 auto 10px}
+#nums{display:flex;gap:16px;white-space:nowrap}#nums div{line-height:1.1;font-size:14px}#nums b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.ped{display:flex;gap:10px}.ped button{height:58px;border-radius:12px;font-weight:700;background:#0b1a12b8;box-shadow:inset 0 0 0 1.5px #ffffff59;touch-action:none}#brk{width:66px}#gas{width:66px;height:74px;background:var(--red);box-shadow:none}.ped{align-items:flex-end}.ped .on{transform:scale(.94);filter:brightness(1.25)}
+#prof{position:relative;height:46px;max-width:1100px;margin:0 auto}#prof svg{position:absolute;inset:0;width:100%;height:100%}#done{position:absolute;inset:0 auto 0 0;overflow:hidden;width:0}#done svg{width:var(--w)}
+#dot{position:absolute;top:-4px;bottom:0;width:3px;margin-left:-1.5px;background:#fff;border-radius:2px}
+#marks{position:relative;height:20px;max-width:1100px;margin:3px auto 0;font-size:14px}#marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}#marks span:first-child{transform:none}#marks span:last-child{transform:translateX(-88%)}
+#tools{left:12px;right:12px;top:10px;display:flex;gap:6px}#tools button{flex:0 1 auto;min-width:46px;height:44px;padding:0 11px;white-space:nowrap;border-radius:12px;background:#0b1a12a8;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1px #ffffff33}
+#bP::before{content:"Drive"}#bP.on::before{content:"Pause"}
+#end{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--deep);padding:22px 26px 24px;border-radius:18px;text-align:center;width:min(320px,86vw)}#end h3{margin:0 0 14px;font-size:27px;line-height:1.15}#end button{background:var(--red);height:50px;padding:0 22px;border-radius:12px;font-weight:700;font-size:17px}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(520px,100%);max-width:100%;max-height:78dvh;border-radius:20px 20px 0 0;background:var(--deep);color:var(--ink);overflow:auto}dialog::backdrop{background:#0007}
+dialog header{display:flex;justify-content:space-between;align-items:center;padding:14px 10px 6px 20px;position:sticky;top:0;background:var(--deep)}dialog h3{margin:0;font-size:24px}#xS{height:44px;padding:0 14px;font-weight:700}
+#list{padding:0 10px 20px}#list button{display:flex;align-items:baseline;gap:10px;width:100%;min-height:48px;padding:10px;text-align:left;border-top:1px solid #ffffff1f}#list b{font-size:18px}#list i{font-style:normal;opacity:.85}#list em{margin-left:auto;font-style:normal;white-space:nowrap}#list button:hover{background:#ffffff14}
+@media(min-width:760px){#place{top:14px}#tools{left:auto;gap:8px}#tools button{padding:0 16px}dialog{margin:auto;border-radius:20px}#prof{height:58px}}
+@media(max-height:480px){#note{display:none}#prof{height:26px}}
+</style>
+<div id="place" class="ui" aria-live="polite"><h2 id="en"></h2><span id="my" lang="my"></span><p id="note"></p></div>
+<div id="tools" class="ui"><button id="bP" class="on" aria-label="Pause"></button><button id="bX" aria-label="Change speed"><span>1×</span></button><button id="bS">Stops</button><button id="bA" aria-label="Sound"><span>Sound off</span></button></div>
+<div id="dash" class="ui"><div id="row"><div id="nums"><div><b id="mi">0</b>of 124 mi</div><div><b id="al">0</b>m high</div><div><b id="sp">0</b>km/h</div></div><div class="ped"><button id="brk">Brake</button><button id="gas">Gas</button></div></div>
+<div id="prof"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="pb" fill="#ffffff47"/></svg><div id="done"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="pa" fill="#f2c14e"/></svg></div><div id="dot"></div></div><div id="marks"></div></div>
+<div id="end" hidden><h3 id="endt"></h3><button id="back"></button></div>
+<dialog id="stops" aria-label="Stops"><header><h3>Jump to a stop</h3><button id="xS">Close</button></header><div id="list"></div><p style="margin:14px 0 0;font-size:13px;opacity:.7">Trees, ground, walls and skies are photo scans from Poly Haven (CC0).</p></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>{const f=()=>document.getElementById('done').style.setProperty('--w',document.getElementById('prof').clientWidth+'px');f();addEventListener('resize',f)}</script>
+<script type="module" src="./main.js"></script>
+</body></html>
