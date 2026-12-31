@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Pelagic • Blackwater</title><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="ocean"></canvas>
+<section id="home"><div id="title"><small>PELAGIC &nbsp; / &nbsp; HUNTER MODE</small><h1>BLACKWATER</h1></div>
+<div class="bottom"><p>Outrun the jaws. Dodge the mines. Hunt it down.</p><button class="cta" id="dive" disabled>Descending…</button><br><button id="begin" disabled>Photo expedition</button></div></section>
+<section id="hunt" hidden>
+<canvas id="fx"></canvas>
+<div id="gauges"><div><label>HULL <span id="hp"></span></label><div class="rail"><div id="life"></div></div></div>
+<div id="leg"></div>
+<div><label id="enemy">PREDATOR</label><div class="rail"><div id="enemyHp"></div></div></div></div>
+<button id="hold" aria-label="Pause combat">Ⅱ</button>
+<div id="call"></div>
+<div id="deck"><div id="tip2"></div><div id="tools"><button id="dash">DASH</button><button id="fire">FIRE</button></div></div>
+</section>
+<section id="play" hidden>
+<header><div><small id="location"></small><h2 id="species"></h2></div><button id="pause" aria-label="Pause">Ⅱ</button></header>
+<div id="focus"><i></i><i></i><i></i><i></i><b>+</b></div>
+<div id="actions"><p id="help">Drag to aim · Frame the whole animal · Shoot</p><div class="row"><button id="zoom">1×</button><button id="snap" aria-label="Take photo"></button><span id="count"></span></div></div></section>
+<section id="review" hidden><div id="card"><small id="label"></small><h2 id="result"></h2><div id="photos"></div><p id="tip"></p><button class="cta" id="next"></button><a id="save" download>Save photograph ↓</a><button id="menu">Main menu</button></div></section>
+<button id="sound" aria-label="Toggle underwater sound"><svg viewBox="0 0 28 28" width="22" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 11h4l6-5v16l-6-5H3Z"/><path id="waves" d="m18 11 6 6m0-6-6 6"/></svg></button>
+<div id="flash"></div>
+<script src="three.min.js"></script><script src="game.js"></script><script src="blackwater.js"></script></body></html>
