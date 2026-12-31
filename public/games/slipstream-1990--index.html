@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>Slipstream 1990 | Interstate Rush</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#9bb2c2;color:white;overflow:hidden;font:700 14px Arial,sans-serif}canvas,#shade,#ui{position:absolute;inset:0;width:100%;height:100%}#shade{background:linear-gradient(90deg,#09111cdd,transparent 65%),linear-gradient(0deg,#080e1888,transparent 50%)}#ui{padding:max(4vh,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right));display:flex;flex-direction:column;justify-content:space-between}
+header,footer,.row{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between}button{font:inherit;color:white;border:1px solid #ffffff50;border-radius:6px;background:#10162188;min-width:44px;height:44px;cursor:pointer;display:grid;place-items:center}button:active,.down{background:#ed4524}svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.2}small,#top{font:bold 11px Arial;letter-spacing:2px;text-transform:uppercase}#top,#hud,#msg{text-shadow:0 1px 6px #0009}i{display:inline-block;width:25px;height:14px;background:repeating-linear-gradient(90deg,#ff512b 0 6px,transparent 6px 9px);transform:skew(-24deg);margin-right:9px;vertical-align:middle}
+h1,b,strong{font:italic 1000 min(9vw,16vh)/.87 Arial,sans-serif;letter-spacing:-.043em;-webkit-text-stroke:.023em}h1{margin:15px 0 20px;transform:scaleX(.89);transform-origin:left}p{font:500 clamp(13px,1.25vw,18px)/1.5 Arial;color:#f3f5f7;margin:0 0 24px}#go{background:#ff5026;border:0;display:flex;justify-content:space-between;padding:0 24px;width:214px;height:54px;font:italic 900 17px Arial;box-shadow:0 6px 26px #e42f1633}#go:hover{background:#ff693e}#panel{margin-left:2vw}#best{color:#ffd290}#guide{font-size:12px;word-spacing:3px;opacity:.86}#hud{position:absolute;bottom:6%;right:5%;text-align:right}b{font-size:clamp(42px,6vw,88px)}strong{font-size:30px;letter-spacing:-.018em}#meter{height:5px;background:#fff4;margin-top:10px;transform:skew(-20deg);width:150px}#fill{background:#ff572c;height:100%}#msg{position:absolute;top:22%;width:100%;text-align:center;font:italic 900 23px Arial;pointer-events:none}#touch{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:4%;right:4%;display:flex;justify-content:space-between}#touch button{height:62px;width:72px;background:#0c162560;border-radius:14px}#touch button.down{background:#ff5327bf}#touch svg{width:32px}#flash{position:absolute;inset:0;box-shadow:inset 0 0 14vw #f32;opacity:0;pointer-events:none}
+[hidden]{display:none!important}.playing #shade{background:linear-gradient(#03101d55,transparent 18%,transparent 80%,#08111e55)}.playing #panel,.playing footer{display:none}
+@media(pointer:coarse),(max-width:800px){#hud{bottom:calc(5% + 70px)}#guide{display:none}#meter{width:105px}}
+@media(max-aspect-ratio:1/1){#panel{position:absolute;top:16%}h1{font-size:14vw}#shade{background:linear-gradient(#09111ce8,transparent 68%,#09111caa)}p{max-width:80vw}#touch button{width:16vw}#top,small{font-size:10px}}
+@media(max-height:500px){h1{margin:8px 0 12px}p{margin-bottom:12px}#go{height:42px}#hud{bottom:24%}#msg{top:17%}}
+canvas{filter:saturate(.78) contrast(1.09)}.playing #shade{background:radial-gradient(ellipse 17% 11% at 51% 14%,#ede4d6bd,transparent),radial-gradient(ellipse 31% 41% at 39% 4%,#fffdf5f0 0%,#fff1d86c 29%,#ffe0ac33 52%,transparent 100%),radial-gradient(ellipse 74% 76% at 50% 38%,transparent 48%,#090e1a66)}
+
+#picker{width:min(320px,87vw);margin:0 0 18px}#model{border-radius:8px;display:flex;align-items:center;justify-content:space-between;background:#0b121bcc;border:1px solid #ffffff45;padding:5px}
+#model button{background:#ffffff0c;border:0;font-size:27px}#model button:hover{background:#ffffff27}#choice{text-align:center;line-height:1.4}
+#carName{font:italic 900 19px Arial;letter-spacing:-.5px}#trait{font:600 11px Arial;display:block;color:#e7d7be;letter-spacing:.35px}
+#paint{display:flex;gap:4px;align-items:center;margin-top:5px}#paint button{min-width:40px;height:40px;background:none;border:0;padding:0}
+#paint button:before{content:'';width:23px;height:23px;border-radius:50%;background:linear-gradient(155deg,#fff6,transparent 48%,#0004),var(--color);border:1px solid #fff5}
+#paint button[aria-pressed=true]:before{outline:2px solid white;outline-offset:3px}
+#paintName{font-size:11px;margin-left:6px;text-shadow:0 1px 4px black}
+#garage{padding:0 12px;font-size:12px}#reset{font-size:20px}
+@media(max-height:620px) and (orientation:landscape){#panel{margin-left:0}#panel h1{font-size:11vh;margin:5px 0 10px}#copy{display:none}#picker{margin-bottom:6px;width:272px}#model{padding:2px}#paint{margin:0}#paint button{height:36px;min-width:36px}#guide{display:none}#go{width:150px;height:40px}#tag{display:none}#carName{font-size:16px}#panel{position:absolute;top:50%;transform:translateY(-50%)}}
+@media(orientation:portrait){#panel{top:12%;margin:0}#copy{font-size:12px;margin-bottom:10px}h1{margin:10px 0}#picker{margin-bottom:8px}#go{height:44px}#shade{background:linear-gradient(#060c17ef,#09111c89 42%,transparent 68%,#09111c99)}}
+@media(orientation:portrait) and (max-height:760px){#copy,#tag{display:none}#panel{top:13%}#panel h1{font-size:10vw}}
+
+:root{--mint:#60ffea;--pink:#ff478a;--ink:#161331;--gold:#ffe07b}
+body{background:#241732}canvas{filter:saturate(.99) contrast(1.08) sepia(.105)}
+#shade{background:linear-gradient(90deg,#120e30f0,transparent 75%),linear-gradient(0deg,#220a3890,transparent 50%)}
+#shade:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#1e0e3510 3px 4px)}
+#top,small,#guide,#tape,#trait,#paintName{font-family:'Courier New',monospace;font-weight:900}
+#tag,#best,#top{color:var(--gold)}#tag{background:var(--ink);padding:5px 9px;box-shadow:-4px 0 var(--pink);letter-spacing:2px}
+i{background:linear-gradient(90deg,var(--mint) 26%,transparent 26% 37%,var(--pink) 37% 63%,transparent 63% 74%,var(--gold) 74%)}
+h1{font-size:min(8.35vw,15vh);width:fit-content;padding:0 .12em .08em .04em;margin:21px 0 13px -.04em;background:linear-gradient(#fff 4%,#6eeaff 40%,#2573bf 47%,#fff 49%,#fff9ca 52%,#ffb176 65%,#ff4a86 90%);color:transparent;background-clip:text;-webkit-background-clip:text;-webkit-text-stroke:1px #fff6da;filter:drop-shadow(3px 4px 0 #30164b) drop-shadow(2px 2px 0 #f5328b);transform:skewX(-5deg) scaleX(.93)}
+button,#model{border-radius:2px;background:#161331eb;border-color:#8878ab}
+#model{box-shadow:3px 3px #151029;border:1px solid #86c3c5}#model button{color:var(--mint);background:#2b2850}
+#trait{color:var(--gold)}#go{background:var(--pink);box-shadow:4px 4px #431348,6px 6px var(--mint);color:#fff}
+#go:hover{background:#e4236a}#tape{display:flex;gap:7px;color:#d6cce3;font-size:11px;padding:0 12px}#tape[aria-pressed=true]{color:var(--mint)}#tape svg{width:26px}
+#paint{gap:0}#paint button{min-width:35px}#paint button:before{border-radius:2px;transform:skew(-9deg);height:19px;width:22px}
+#hud{background:#120f28df;border:1px solid #7f7894;box-shadow:3px 3px #251032;padding:10px 14px;color:var(--mint);text-align:right}
+#speed{font:italic 900 clamp(32px,4.4vw,66px)/1 monospace;letter-spacing:-.065em;text-shadow:0 0 10px #51e9d777}
+#gear{font:bold 15px monospace;color:var(--gold)}#meter,#rpm{width:100%;height:6px;background:#48405c;mask:repeating-linear-gradient(90deg,black 0 6px,transparent 6px 8px);margin:4px 0}
+#rev{height:100%;background:linear-gradient(90deg,#62f7d9 60%,#ffdc6e 80%,#ff5485)}#fill{background:var(--pink)}#status{color:#fff}
+#msg{color:var(--gold);text-shadow:2px 2px #841654,3px 3px #211535}
+@media(orientation:portrait){h1{font-size:13vw}#top{max-width:41vw;font-size:10px;line-height:1.4}#tape{padding:0 7px}#shade{background:linear-gradient(#100c2ff2,#18123693 44%,transparent 70%,#1b123984)}}
+@media(max-height:620px),(max-width:420px){#paint button{min-width:32px}#paintName{font-size:10px}#hud{padding:4px 8px}#speed{font-size:31px}#status{font-size:9px}#rpm,#meter{height:4px}#picker{width:284px;max-width:90vw}}
+</style>
+<canvas></canvas><div id=shade></div><div id=ui><header><div id=top></div><div class=row>
+<button id=tape aria-label="Toggle cassette music" title="Cassette music"><svg viewBox="0 0 32 22"><rect x="1" y="1" width="30" height="20" rx="2"/><circle cx="9" cy="9" r="3"/><circle cx="23" cy="9" r="3"/><path d="M5 21L8 16H24L27 21M9 12H23"/></svg><span id=station>SIDE A</span></button>
+<button id=sound aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id=wave d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button>
+<button id=pause hidden aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button></div></header>
+<div id=panel><small id=tag>SUMMER 1990 &nbsp; // &nbsp; INTERSTATE 68</small><h1 id=title>SLIPSTREAM</h1><p id=copy>Cut through traffic. Close passes earn boost.<br>Three hard hits end your run.</p><div id=picker hidden>
+<div id=model><button id=prev aria-label="Previous car">‹</button><div id=choice aria-live=polite><div id=carName></div><span id=trait></span></div><button id=next aria-label="Next car">›</button></div>
+<div id=paint role=group aria-label="Paint color"><span id=paintName></span></div></div>
+<div class=row><button id=go>DRIVE <span>❯❯</span></button><button hidden id=reset aria-label=Restart>↻</button><button id=garage hidden>Change car</button></div></div>
+<footer><small id=best></small><div id=guide>← → &nbsp; Steer　 ↓ &nbsp; Brake　 Space &nbsp; Boost　 P &nbsp; Pause</div></footer>
+<div id=hud hidden><div id=rpm><div id=rev></div></div><span id=gear>D3</span> <b id=speed></b> <small>MPH</small><div id=meter><div id=fill></div></div><small id=status></small></div>
+<div id=touch hidden><div class=row><button data-k=ArrowLeft aria-label=Left><svg viewBox="0 0 24 24"><path d="m16 4-8 8 8 8"/></svg></button><button data-k=ArrowRight aria-label=Right><svg viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></svg></button></div><div class=row><button data-k=ArrowDown>BRAKE</button><button data-k=Space>BOOST</button></div></div></div><div id=msg></div><div id=flash></div>
+<script src=three.min.js></script><script src=game.js?v=1990></script></html>
