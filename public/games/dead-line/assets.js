@@ -1,0 +1,1 @@
+window.art={station:'station.webp',hero:'hero.webp',dead:'dead.webp'}

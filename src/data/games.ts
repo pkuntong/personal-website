@@ -37,20 +37,45 @@ export const games: Game[] = [
     external: true,
   },
   {
-    "title": "Redline MX",
-    "description": "Race a motocross bike across a rugged dirt circuit through jumps, ruts and high-speed corners.",
-    "href": "https://redline-mx-sierra-72.paukuntong.chatgpt.site",
-    "poster": "motocross",
-    "genre": "Motocross racing",
-    "external": true
+    title: "Redline MX",
+    description: "Race a motocross bike across rugged dirt circuits through jumps, ruts and high-speed corners.",
+    href: "/games/redline-mx/",
+    cover: "/games/redline-mx/title.webp",
+    genre: "Motocross racing",
   },
   {
-    "title": "Dustline",
-    "description": "A cinematic desert action game set around a remote outpost. Take on missions across a hostile landscape.",
-    "href": "https://dustline-outpost-07.paukuntong.chatgpt.site",
-    "poster": "desert",
-    "genre": "Tactical action",
-    "external": true
+    title: "Dustline",
+    description: "A cinematic desert action game with convoy and outpost missions.",
+    href: "/games/dustline/",
+    cover: "/games/dustline/ridge.jpg",
+    genre: "Tactical action",
+  },
+  {
+    title: "Dead Line — Platform 06",
+    description: "Survive the zombie outbreak at a dark railway station and fight your way through the next stops.",
+    href: "/games/dead-line/",
+    cover: "/games/dead-line/station.webp",
+    genre: "Survival action",
+  },
+  {
+    title: "Slipstream 1990",
+    description: "Select a 1990s car and race through traffic on an atmospheric interstate.",
+    href: "/games/slipstream-1990/",
+    genre: "Arcade racing",
+  },
+  {
+    title: "Pelagic Blackwater",
+    description: "Explore the deep ocean and survive a tense underwater chase.",
+    href: "/games/pelagic-blackwater/",
+    cover: "/games/pelagic-blackwater/0.jpg",
+    genre: "Underwater survival",
+  },
+  {
+    title: "Midnight Pool",
+    description: "Play billiards on a realistic table in an atmospheric late-night pool room.",
+    href: "/games/midnight-pool/",
+    cover: "/games/midnight-pool/table.webp",
+    genre: "Sports",
   },
 ];
 
