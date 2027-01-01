@@ -310,6 +310,31 @@ h1 em {
   text-wrap: pretty;
 }
 
+.trailer { margin-top: 1.3rem; }
+.library .trailer { margin-top: 2.75rem; }
+
+.trailer video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: .9rem;
+  background: #000;
+}
+
+.trailer figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .75rem;
+  align-items: baseline;
+  margin-top: 1rem;
+  color: var(--body);
+  font-size: .955rem;
+  line-height: 1.55;
+}
+
+.trailer strong { color: var(--ink); font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; }
+
 footer {
   border-top: 1px solid var(--line);
   padding-block: 1.7rem 2.3rem;
