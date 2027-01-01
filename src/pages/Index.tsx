@@ -2,6 +2,7 @@ import AppGrid from "@/components/AppGrid";
 import GameGrid from "@/components/GameGrid";
 import Location from "@/components/Location";
 import SiteLayout from "@/components/SiteLayout";
+import Trailer from "@/components/Trailer";
 import { featuredGames } from "@/data/games";
 
 const Index = () => (
@@ -17,6 +18,19 @@ const Index = () => (
         <span>Ride through DC →</span>
       </a>
     </div>
+
+    <section className="featured container-width" aria-labelledby="trailer-title">
+      <div className="section-heading">
+        <h2 id="trailer-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+            <path d="m10 8.8 5.2 3.2-5.2 3.2Z" />
+          </svg>
+          New trailer
+        </h2>
+      </div>
+      <Trailer />
+    </section>
 
     <section className="featured container-width" aria-labelledby="apps-title">
       <div className="section-heading">
