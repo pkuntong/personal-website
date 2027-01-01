@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="A 5v5 bodycam shooter on a deserted cruise ship. Pick a rifle, SMG or sniper and hold the liner.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/ms-aurelia/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/ms-aurelia/">
+<meta property="og:title" content="MS Aurelia">
+<meta property="og:description" content="A 5v5 bodycam shooter on a deserted cruise ship. Pick a rifle, SMG or sniper and hold the liner.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/ms-aurelia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>MS Aurelia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Sofia+Sans+Extra+Condensed:wght@500;700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#eef1ee;--dim:#a9b4b6;--sea:#08131a;--line:#ffffff2b;--go:#f26a1b;--a:#8fc0e6;--b:#e6ab62;--t:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--l:env(safe-area-inset-left,0px);--d:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:#000;overscroll-behavior:none}
+body{color:var(--ink);font:16px/1.45 "Sofia Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+h1,h2,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:.92;margin:0}
+button{cursor:pointer;min-height:44px;border:0;border-radius:3px;background:none;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style></head><body>
+<canvas id="view" aria-label="Game view"></canvas>
+<style>
+#menu{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;padding:calc(26px + var(--t)) calc(34px + var(--r)) calc(24px + var(--d)) calc(34px + var(--l));background:linear-gradient(90deg,#050d12e0 0,#050d12a0 34%,#050d1200 66%),linear-gradient(0deg,#050d12e8 0,#050d1200 46%);overflow-y:auto;gap:18px}
+#menu h1{font-size:clamp(58px,11vw,148px);letter-spacing:.035em}#menu h1 small{display:block;font-size:.26em;font-weight:700;letter-spacing:.02em;color:var(--dim)}
+#lead{max-width:31em;margin:12px 0 22px;font-size:17px;color:#dbe2e1}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.go button{padding:10px 26px 11px;font:800 27px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;text-align:left}.go small{display:block;font:400 14px/1.25 "Sofia Sans",sans-serif;margin-top:3px;opacity:.9}
+.go .hot{background:var(--go);color:#160700}.go .alt{background:#e9eeea;color:#0a1419}.go .ghost{background:#ffffff1a}claude-share{align-self:center;--claude-color:#eef1ee;--claude-background:#ffffff1a;--claude-radius:3px;--claude-height:44px}
+#status{min-height:22px;margin-top:10px;font-size:15px;color:var(--b)}
+#arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1120px}
+.arm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:end;padding:10px 14px 12px;background:#0a1820c9;text-align:left;border-bottom:4px solid #ffffff22}.arm canvas{grid-column:1/-1;width:100%;height:clamp(54px,11vh,104px);object-fit:contain}.arm b{font:800 25px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}.arm span{font-size:14px;color:var(--dim)}.arm em{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font:400 13px/1.2 "Sofia Sans",sans-serif;color:var(--dim);margin-top:7px}.arm i{display:block;height:4px;margin-top:3px;background:#ffffff22}.arm i::before{content:"";display:block;height:100%;width:var(--v);background:#cfd8d6}
+.arm[aria-pressed=true]{background:#123040ee;border-color:var(--go)}.arm[aria-pressed=true] i::before{background:var(--go)}
+#opts{position:fixed;inset:0;display:grid;place-items:center;background:#03090dcc;padding:16px;overflow:auto;z-index:5}.sheet{width:min(560px,100%);background:#0c1b23;padding:22px 24px;max-height:100%;overflow:auto}.sheet h2{font-size:38px;margin-bottom:12px}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:center;min-height:46px;border-top:1px solid #ffffff18}.row input[type=text],.row select{width:100%;height:42px;padding:0 10px;border:1px solid var(--line);background:#06121a;border-radius:3px;font-size:16px;-webkit-user-select:text;user-select:text}.row input[type=range]{width:100%;accent-color:var(--go);height:42px}.row input[type=checkbox]{width:24px;height:24px;accent-color:var(--go)}
+.keys{columns:2;gap:20px;margin:12px 0 0;padding:0;list-style:none;font-size:15px;color:#d5dcda}.keys li{break-inside:avoid;padding:2px 0}.keys b{display:inline-block;min-width:5.6em;color:#fff}.fine{font-size:13px;color:var(--dim);margin:12px 0 0}
+@media(max-width:760px){#menu{padding-left:calc(16px + var(--l));padding-right:calc(16px + var(--r));background:linear-gradient(0deg,#050d12f2 0,#050d12b0 62%,#050d1250)}#menu h1{font-size:clamp(56px,20vw,104px)}#lead{font-size:16px;margin:8px 0 14px}.go button{flex:1 1 44%;padding:9px 14px 10px;font-size:25px}.arm{padding:8px 9px 9px}.arm em{display:none}.arm span{display:none}.arm b{font-size:20px;grid-column:1/-1}.arm canvas{height:52px}#arms{gap:6px}.keys{columns:1}}
+@media(max-height:460px){#menu{padding-top:calc(10px + var(--t));padding-bottom:calc(8px + var(--d));gap:6px}#menu h1{font-size:54px}#lead{display:none}.go{margin-top:8px}.go small{display:none}.arm em,.arm span{display:none}.arm{padding:5px 10px 6px}.arm canvas{height:40px}}
+</style>
+<main id="menu" hidden>
+  <div style="align-self:end">
+    <h1><small>MS</small>AURELIA</h1>
+    <p id="lead">Two crews, one abandoned liner. Everything you see comes off the camera strapped to your chest. First crew to 75, or the most when eight minutes run out.</p>
+    <div class="go"><button class="hot" id="bPractice">Play<small>5v5 with bots in the other seats</small></button><button class="alt" id="bOnline" hidden>Play online</button><button class="ghost" id="bOpts">Settings<small>Controls, callsign, bots</small></button></div>
+    <div id="status" role="status"></div>
+  </div>
+  <div id="arms" role="group" aria-label="Weapon"></div>
+</main>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;font:400 13px/1.45 "B612 Mono",ui-monospace,monospace;text-shadow:0 1px 2px #000a;color:#f1f4f0}
+#stamp{position:absolute;right:calc(26px + var(--r));top:calc(20px + var(--t));text-align:right}#stamp b{font-weight:700}#rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b26;margin-right:7px}
+#score{position:absolute;left:50%;top:calc(14px + var(--t));transform:translateX(-50%);display:flex;align-items:center;gap:14px;font:800 36px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}#score span{min-width:1.4em;text-align:center}#sA{color:var(--a)}#sB{color:var(--b)}#clock{font-size:25px;font-weight:700;min-width:3em;text-align:center}#score .me{border-bottom:3px solid}
+#feed{position:absolute;left:calc(26px + var(--l));top:calc(20px + var(--t));display:grid;gap:3px;font:600 15px/1.3 "Sofia Sans",sans-serif}#feed div{transition:opacity .5s}#feed .ta{color:var(--a)}#feed .tb{color:var(--b)}#feed u{text-decoration:none;opacity:.75;font-weight:400;padding:0 5px}
+#ammo{position:absolute;right:calc(28px + var(--r));bottom:calc(22px + var(--d));text-align:right}#ammo .big{font-size:46px;white-space:nowrap}#ammo .big small{font-size:.5em;font-weight:500;opacity:.75}
+#vit{position:absolute;left:calc(28px + var(--l));bottom:calc(22px + var(--d))}#vit .big{font-size:34px}#hp{width:150px;height:5px;background:#ffffff30;margin-top:4px}#hp i{display:block;height:100%;background:#f1f4f0}
+#dot{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#ffffffd0;box-shadow:0 0 3px #000}#mark{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;background:linear-gradient(45deg,#fff 0 0) 0 0/8px 2px no-repeat}#mark::before,#mark::after{content:"";position:absolute;left:12px;top:-2px;width:2px;height:30px;background:linear-gradient(#fff 0 9px,#0000 9px 21px,#fff 21px);transform:rotate(45deg);transform-origin:50% 50%}#mark::after{transform:rotate(-45deg)}#mark{background:none}#mark.k::before,#mark.k::after{background:linear-gradient(#ff5b3e 0 11px,#0000 11px 19px,#ff5b3e 19px)}
+#dir{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}#dir::before{content:"";position:absolute;left:-60px;top:-150px;width:120px;height:22px;border-top:5px solid #ff4a33;border-radius:50%}
+#note{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;font:700 26px/1.1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;opacity:0;transition:opacity .3s;white-space:nowrap}
+#down{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;gap:12px;padding:0 16px calc(40px + var(--d));text-align:center;background:linear-gradient(0deg,#03080cd8,#03080c00 60%)}#down h2{font-size:clamp(34px,6vw,58px)}#down p{margin:0;color:#dfe5e3}#swap{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#swap button{padding:8px 18px;background:#ffffff1c;font-weight:700}#swap button[aria-pressed=true]{background:#eef1ee;color:#0a1419}
+#board{position:fixed;inset:0;display:grid;place-items:center;background:#03090db8;padding:14px;overflow:auto}#board .in{width:min(860px,100%)}#board h2{font-size:clamp(36px,7vw,72px);margin-bottom:4px}#tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}#tabs table{width:100%;border-collapse:collapse;font-size:16px}#tabs caption{text-align:left;font:800 30px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;padding:6px 0}#tabs td,#tabs th{padding:6px 6px;border-top:1px solid #ffffff22;text-align:right;font-weight:400;font-variant-numeric:tabular-nums}#tabs th:first-child,#tabs td:first-child{text-align:left}#tabs .you{background:#ffffff1f;font-weight:700}#tabs .bot{color:var(--dim)}#endgo{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}#endgo button{padding:0 24px;background:#e9eeea;color:#0a1419;font-weight:700}#endgo .hot{background:var(--go)}
+@media(max-width:760px){#stamp{top:calc(56px + var(--t));right:calc(14px + var(--r));font-size:10.5px}#feed{top:calc(56px + var(--t));left:calc(14px + var(--l));font-size:13px}#vit{left:50%;transform:translateX(-50%);bottom:calc(10px + var(--d));text-align:center}#vit .big{display:none}#hp{width:120px}#ammo{right:auto;left:50%;transform:translateX(-50%);bottom:calc(22px + var(--d));text-align:center}#ammo .big{font-size:30px}#ammo div:last-child{display:none}#tabs{grid-template-columns:minmax(0,1fr)}#tabs td,#tabs th{padding:3px 6px}}
+@media(max-height:460px){#stamp{font-size:10px;top:calc(8px + var(--t))}#stamp .x{display:none}#feed{top:calc(8px + var(--t));font-size:12px;left:calc(64px + var(--l))}#tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tabs td,#tabs th{padding:2px 6px;font-size:14px}#board h2{font-size:30px}#vit{left:50%;transform:translateX(-50%);bottom:calc(8px + var(--d));text-align:center}#vit .big{display:none}#ammo{right:50%;transform:translateX(50%);bottom:calc(18px + var(--d));text-align:center}#ammo .big{font-size:28px}#ammo div:last-child{display:none}#score{font-size:28px;top:calc(6px + var(--t))}#clock{font-size:20px}#down{padding-bottom:calc(14px + var(--d));gap:6px}}
+#touch{position:fixed;inset:0;touch-action:none}#touch>*{position:absolute}#ring{left:calc(88px + var(--l));top:calc(100% - 128px - var(--d));width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #ffffff66;opacity:.35;pointer-events:none}#nub{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#ffffff70}
+.tb{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#0a161c66;border:2px solid #ffffff5c;padding:0}.tb svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.tb.on{background:#ffffff55}.tb.act{background:#f26a1baa}
+.tb[data-b=fire]{right:calc(26px + var(--r));bottom:calc(96px + var(--d));width:82px;height:82px;background:#f26a1b55}.tb[data-b=ads]{right:calc(122px + var(--r));bottom:calc(84px + var(--d));width:64px;height:64px}.tb[data-b=reload]{right:calc(112px + var(--r));bottom:calc(160px + var(--d))}.tb[data-b=jump]{right:calc(24px + var(--r));bottom:calc(190px + var(--d))}.tb[data-b=crouch]{right:calc(52px + var(--r));bottom:calc(26px + var(--d))}.tb[data-b=torch]{right:calc(88px + var(--r));bottom:calc(228px + var(--d));width:46px;height:46px}.tb[data-b=fire2]{left:calc(22px + var(--l));bottom:calc(214px + var(--d));width:56px;height:56px;background:#f26a1b44}.tb[data-b=leanL]{left:calc(22px + var(--l));bottom:calc(284px + var(--d));width:46px;height:46px}.tb[data-b=leanR]{left:calc(78px + var(--l));bottom:calc(284px + var(--d));width:46px;height:46px}.tb[data-b=pause]{left:calc(12px + var(--l));top:calc(8px + var(--t));width:44px;height:44px;border-color:#ffffff33}.tb[data-b=score]{right:calc(12px + var(--r));top:calc(8px + var(--t));width:44px;height:44px;border-color:#ffffff33}
+@media(max-height:460px){.tb[data-b=torch]{right:calc(186px + var(--r));bottom:calc(150px + var(--d))}.tb[data-b=fire2]{bottom:calc(196px + var(--d))}.tb[data-b=leanL]{left:calc(150px + var(--l));bottom:calc(22px + var(--d))}.tb[data-b=leanR]{left:calc(204px + var(--l));bottom:calc(22px + var(--d))}.tb[data-b=score]{top:calc(64px + var(--t))}}
+#load{position:fixed;inset:0;display:grid;align-content:end;padding:calc(30px + var(--d)) calc(34px + var(--l));background:#07131a;gap:12px}#load h1{font-size:clamp(64px,15vw,190px);letter-spacing:.035em}#load h1 small{display:block;font-size:.26em;color:var(--dim)}#bar{height:6px;background:#ffffff20;max-width:620px}#bar i{display:block;height:100%;width:0;background:var(--go)}#lmsg{color:var(--dim)}
+</style>
+<div id="touch" hidden aria-label="Touch controls"><div id="ring"><div id="nub"></div></div></div>
+<div id="hud" hidden>
+  <div id="feed"></div><div id="score"><span id="sA">0</span><span id="clock">8:00</span><span id="sB">0</span></div>
+  <div id="stamp"><div><i id="rec"></i><b id="cname">CAM</b></div><div id="time"></div><div id="zone"></div><div id="face" class="x"></div></div>
+  <div id="vit"><div class="big" id="bpm"></div><div id="hp"><i></i></div></div><div id="ammo"><div class="big"><span id="rounds">30</span></div><div id="wname"></div></div>
+  <div id="dot"></div><div id="mark"></div><div id="dir"></div><div id="note" role="status"></div>
+</div>
+<div id="down" hidden><h2 id="dhead"></h2><p id="dby"></p><div id="swap"></div><p id="dwait"></p></div>
+<div id="board" hidden><div class="in"><h2 id="bhead"></h2><div id="bsub"></div><div id="tabs"></div><div id="endgo"><button class="hot" id="bAgain">Next match</button><button id="bQuit">Leave match</button></div></div></div>
+<div id="opts" hidden><div class="sheet"><h2 id="ohead">Settings</h2>
+  <div id="olive" hidden style="display:flex;gap:10px;margin-bottom:12px"><button class="hot" id="bResume" style="background:var(--go);color:#160700;padding:0 22px;font-weight:700">Resume</button><button id="bLeave" style="background:#ffffff1c;padding:0 22px;font-weight:700">Leave match</button></div>
+  <label class="row">Callsign<input type="text" id="oName" maxlength="14" autocomplete="off" spellcheck="false"></label>
+  <label class="row" hidden>Crew code<input type="text" id="oCode" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Friends type the same one"></label>
+  <label class="row">Bots<select id="oSkill"><option value="0">Recruit</option><option value="1">Regular</option><option value="2">Veteran</option></select></label>
+  <label class="row">Look speed<input type="range" id="oSens" min="0.3" max="2.5" step="0.05"></label>
+  <label class="row">Picture<select id="oQ"><option value="auto">Automatic</option><option value="0">Fast</option><option value="1">Balanced</option><option value="2">Full</option></select></label>
+  <label class="row">Lens and noise<input type="range" id="oLens" min="0" max="1" step="0.05"></label>
+  <label class="row">Sound<input type="range" id="oVol" min="0" max="1" step="0.05"></label>
+  <label class="row">Aim dot<input type="checkbox" id="oDot"></label>
+  <label class="row">Aim is a toggle<input type="checkbox" id="oAds"></label>
+  <ul class="keys" id="keys"><li><b>W A S D</b>Move</li><li><b>Mouse</b>Look and fire</li><li><b>Right click</b>Aim</li><li><b>Shift</b>Sprint</li><li><b>C or Ctrl</b>Crouch</li><li><b>Q and E</b>Lean</li><li><b>R</b>Reload</li><li><b>F</b>Torch</li><li><b>Space</b>Jump</li><li><b>Tab</b>Scores</li></ul>
+  <p class="fine" id="onote">Online seats open for people you have shared this page with by name. Everyone else gets a full match with bots.</p>
+  <button id="bClose" style="background:#e9eeea;color:#0a1419;padding:0 26px;font-weight:700;margin-top:14px">Done</button></div></div>
+<div id="load"><h1><small>MS</small>AURELIA</h1><div id="bar"><i></i></div><div id="lmsg">Boarding</div></div>
+<script type="module" src="./js/main.js"></script>
+</body></html>

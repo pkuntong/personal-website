@@ -1,0 +1,23 @@
+// Live seats. Everyone publishes their own state; the player who has been here longest also runs the bots and the clock.
+// Presence is the only channel used, so anyone who can open the page can play, and a dropped packet costs nothing.
+const local = name => {   // same-browser stand-in with the same calls, for testing with two tabs
+  const ch = new BroadcastChannel('aurelia-' + name), me = Math.random().toString(36).slice(2, 12), P = new Map([[me, { peer: me, sameTab: true, presence: {} }]]), seen = {}; let mine = {}; const fns = []; const fire = () => fns.forEach(f => f({ peers: [...P.values()] }));
+  ch.onmessage = e => { const d = e.data; if (d.bye) { P.delete(d.peer); fire(); return; } P.set(d.peer, { peer: d.peer, sameTab: false, presence: d.p }); seen[d.peer] = performance.now(); fire(); }; const iv = setInterval(() => { ch.postMessage({ peer: me, p: mine }); for (const k in seen) if (performance.now() - seen[k] > 6000) { P.delete(k); delete seen[k]; fire(); } }, 400); const bye = () => ch.postMessage({ peer: me, bye: 1 }); addEventListener('pagehide', bye);
+  return { name, peers: () => [...P.values()], presence: async p => { mine = { ...mine, ...p }; P.get(me).presence = mine; ch.postMessage({ peer: me, p: mine }); }, onPeers: f => { fns.push(f); setTimeout(fire, 0); return () => fns.splice(fns.indexOf(f), 1); }, connected: () => true, leave: async () => { clearInterval(iv); bye(); ch.close(); } };
+};
+const wait = (p, ms, v = null) => Promise.race([p, new Promise(r => setTimeout(() => r(v), ms))]);
+export class Net {
+  constructor() { this.room = null; this.state = 'idle'; this.ev = []; this.seq = 0; this.seen = new Map(); this.last = 0; this.onevent = null; this.onchange = null; }
+  async connect(code, status) {
+    let R = null; if (/[?&]net=local/.test(location.search)) R = { join: async n => local(n), local: true }; else { const C = window.claude; if (!C || !C.use) return 'none'; status && status('Looking for the live channel'); R = await wait(C.use('room').catch(() => null), 9000); if (!R) return 'none'; }
+    const base = code ? 'crew-' + code : 'aurelia'; for (let i = 1; i <= 4; i++) { status && status('Joining ' + (code ? 'crew ' + code.toUpperCase() : 'match ' + i)); let r; try { r = await wait(R.join(base + '-' + i), 11000); } catch (e) { return e && e.code === 'not_permitted' ? 'none' : 'fail'; } if (!r) return 'fail'; this.t0 = Date.now(); await r.presence({ t0: this.t0, v: 1 }).catch(() => 0); await new Promise(q => setTimeout(q, R.local ? 900 : 1900)); const n = r.peers().filter(p => p.presence && p.presence.v === 1); if (n.length > 10) { await r.leave(); continue; } this.room = r; break; }
+    if (!this.room) return 'full'; this.state = 'on'; this.me = (this.room.peers().find(p => p.sameTab) || {}).peer; this.un = this.room.onPeers(() => this.pump()); this.elect(); return 'ok';
+  }
+  list() { return this.room ? this.room.peers().filter(p => p.presence && p.presence.v === 1 && (p.kind || 'viewer') === 'viewer') : []; }
+  elect() { const l = this.list(); let h = null; for (const p of l) { const t = +p.presence.t0 || 1e15; if (!h || t < h.t || (t === h.t && p.peer < h.p)) h = { t, p: p.peer }; } this.me = (this.room.peers().find(p => p.sameTab) || {}).peer || this.me; this.host = h ? h.p : this.me; this.isHost = this.host === this.me; return this.isHost; }
+  pump() { const now = performance.now(); for (const p of this.list()) { if (p.sameTab) continue; const pr = p.presence, e = Array.isArray(pr.e) ? pr.e : []; let s = this.seen.get(p.peer); if (s === undefined) { s = e.length ? +e[e.length - 1][0] || 0 : 0; this.seen.set(p.peer, s); } for (const x of e) { if (!Array.isArray(x) || !(x[0] > s)) continue; s = x[0]; this.onevent && this.onevent(x, p.peer); } this.seen.set(p.peer, s); this.onstate && this.onstate(p.peer, pr, now); } }
+  emit(...a) { if (!this.room) return; this.ev.push([++this.seq, ...a]); this.evT = this.evT || []; this.evT.push(performance.now()); }
+  send(now, build) { if (!this.room || now - this.last < 62) return; this.last = now; while (this.ev.length > 44 || (this.ev.length && now - this.evT[0] > 750)) { this.ev.shift(); this.evT.shift(); } const o = build(); o.e = this.ev; this.room.presence(o).catch(() => 0); }
+  stepDown() { if (!this.room || !this.isHost || this.list().length < 2) return; this.t0 = Date.now() + 1e10; this.room.presence({ t0: this.t0 }).catch(() => 0); }   // a hidden tab stops ticking, so hand the match on
+  async leave() { if (this.room) { this.un && this.un(); const r = this.room; this.room = null; this.state = 'idle'; this.ev = []; this.seen.clear(); this.isHost = false; await r.leave().catch(() => 0); } }
+}
