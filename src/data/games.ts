@@ -19,11 +19,12 @@ const game = (slug: string, title: string, description: string, featured = false
 
 // Local games live in public/games/<slug>/. External games launch their original hosted builds.
 export const games: Game[] = [
+  game("silverback", "Silverback", "One hundred men, no weapons, and you are the gorilla. Settle the argument.", true),
   game("the-last-toll", "The Last Toll", "A small knight, a flooded ruin and three bosses between you and a cursed bell.", true),
   game("tephra", "Tephra", "Ride a plywood board down an erupting volcano with a wall of ash behind you.", true),
   game("landfall", "Landfall", "Hold a shelled city street against an alien invasion, or sit back and watch the war."),
   game("overcity", "Overcity", "First-person downhill mountain biking on a ridge under an upside-down city."),
-  game("outer-reef", "Outer Reef", "Get towed into giant waves, ride the barrel and outrun the whitewater.", true),
+  game("outer-reef", "Outer Reef", "Get towed into giant waves, ride the barrel and outrun the whitewater."),
   game("barrel-line", "Barrel Line", "Skate an elevated railway through a neon city in the rain, dodging trains."),
   game("saltline", "Saltline", "An open coastal city to drive, run jobs in and get chased through."),
   game("same-road", "Same Road", "Drive home through rain and fog from midnight to 6 AM. Something is off."),

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="description" content="One hundred men, no weapons, and you are the gorilla. Settle the argument.">
+<meta name="author" content="Pau Kuntong">
+<link rel="canonical" href="https://www.paukuntong.xyz/games/silverback/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paukuntong.xyz/games/silverback/">
+<meta property="og:title" content="Silverback">
+<meta property="og:description" content="One hundred men, no weapons, and you are the gorilla. Settle the argument.">
+<meta property="og:image" content="https://www.paukuntong.xyz/games/covers/silverback.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Silverback</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f3ecdf;--dim:#cfc4b2;--clay:#c9472b;--hair:rgba(243,236,223,.5);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#1a130d;color:var(--ink);font:500 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;touch-action:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,.n{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:0;text-transform:none}
+.scr{position:fixed;inset:0;display:none;z-index:6;flex-direction:column;align-items:flex-start}
+[data-s=title] #title,[data-s=pause] #pause,[data-s=over] #over,[data-s=watch] #film{display:flex}
+#title{justify-content:flex-end;padding:clamp(20px,5vw,60px);background:linear-gradient(to top,rgba(20,13,8,.88),rgba(20,13,8,.30) 44%,transparent 68%)}
+#title h1{font-size:clamp(70px,11.5vw,160px);line-height:.92;text-shadow:0 6px 50px rgba(0,0,0,.45)}
+#title p{max-width:25em;margin:10px 0 20px;font-size:clamp(18px,2vw,22px);text-shadow:0 1px 8px #000}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.go{background:var(--clay);color:#fff8ef;font-weight:700;font-size:23px;padding:11px 32px;border-radius:2px}
+.go:hover{background:#dc5636}
+.alt{border:1.5px solid var(--hair);font-weight:600;font-size:21px;padding:10px 24px;border-radius:2px;background:rgba(20,13,8,.35)}
+.alt:hover{background:rgba(243,236,223,.15)}
+.txt{color:var(--dim);font-size:18px;padding:0 10px}.txt:hover{color:var(--ink)}
+#keys{margin-top:16px;color:var(--dim);font-size:16px;max-width:52em}
+#best{color:var(--dim);font-size:17px}
+#cr{margin-top:10px;max-width:46em;color:var(--dim);font-size:15px}#cr summary{cursor:pointer;min-height:30px;width:max-content}
+#pause,#over{justify-content:center;gap:16px;padding:clamp(22px,8vw,120px);background:rgba(20,13,8,.60)}
+#over{justify-content:flex-end;background:linear-gradient(to top,rgba(20,13,8,.9),rgba(20,13,8,.35) 60%,transparent)}
+#pause h2,#over h2{font-size:clamp(48px,9vw,112px);line-height:.95}
+#over p{max-width:27em;font-size:21px}
+#stats{display:flex;flex-wrap:wrap;gap:8px 36px}#stats b{display:block;font:400 42px/1.1 Anton,Impact,sans-serif}#stats span{color:var(--dim);font-size:17px}
+#pause label{display:flex;gap:14px;align-items:center;font-size:20px}
+input[type=range]{width:min(46vw,240px);height:44px;accent-color:var(--clay)}
+#film{flex-direction:row;align-items:flex-end;justify-content:space-between;padding:18px}
+#film button{background:rgba(20,13,8,.5);padding:8px 20px;border-radius:2px;font-size:19px;font-weight:600}
+#load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,60px);background:radial-gradient(110% 80% at 70% 20%,#a8683a 0,#5a3420 38%,#1a130d 82%);transition:opacity 1s,visibility 1s}
+#load.done{opacity:0;visibility:hidden}#load h1{font-size:clamp(70px,11.5vw,160px);line-height:.92}#load p{margin:12px 0;font-size:20px;color:var(--dim)}
+.bar{height:7px;background:rgba(20,13,8,.55);overflow:hidden;border-radius:1px}.bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+#load .bar{width:min(100%,460px);height:5px}
+.hud{position:fixed;z-index:3;display:none;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+[data-s=play] .hud{display:block}[data-s=watch] #cnt{display:block}
+#cnt{top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center}
+#cnt .n{font-size:clamp(54px,8vw,84px);line-height:1;font-variant-numeric:tabular-nums}#cnt .n.hit{animation:pop .28s}
+@keyframes pop{0%{transform:scale(1.22);color:#ffd9c9}100%{transform:none}}
+#cnt small{display:block;font-size:17px;font-weight:600;margin-top:-2px}
+#me{left:20px;bottom:20px;width:min(44vw,290px)}#me div+div{margin-top:7px}
+#hp{height:11px}#hp i{background:var(--clay)}#hp.low i{background:#ff6a4a}#st.out i{background:#8f8474}
+#rg{display:flex;align-items:center;gap:10px;margin-top:8px;font-weight:600;font-size:17px}#rg .bar{flex:1;height:5px}#rg.full{color:#ffdccb}#rg.full .bar i{background:#ff7f55}
+#cb{right:24px;top:22%;text-align:right;opacity:0;transition:opacity .25s}#cb.on{opacity:1}#cb .n{font-size:64px;line-height:1}#cb small{font-size:18px;font-weight:600}
+#msg{left:0;right:0;top:23%;text-align:center;opacity:0}#msg h2{font-size:clamp(38px,6.5vw,80px);line-height:1}#msg.on{animation:msg 2.9s both}
+@keyframes msg{0%{opacity:0;transform:scale(1.14)}8%{opacity:1;transform:none}78%{opacity:1}100%{opacity:0}}
+#tip{left:50%;bottom:15%;transform:translateX(-50%);width:min(90vw,560px);text-align:center;font-size:20px;font-weight:600;opacity:0;transition:opacity .25s}#tip.on{opacity:1}
+#touch{position:fixed;inset:0;z-index:4;display:none}
+#stick{position:fixed;left:92px;bottom:118px;width:118px;height:118px;margin:0 0 -59px -59px;border-radius:50%;border:2px solid rgba(243,236,223,.32);background:rgba(20,13,8,.16);opacity:.6}
+#stick.held{opacity:1;margin:-59px 0 0 -59px}#stick.run{border-color:var(--clay);background:rgba(201,71,43,.22)}
+#nub{position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(243,236,223,.5)}
+#touch button{position:absolute;border-radius:50%;background:rgba(20,13,8,.44);border:1.5px solid rgba(243,236,223,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;font-weight:700;font-size:15px;line-height:1;padding:0;gap:2px}
+#touch svg{width:40%;height:40%;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#touch button span{pointer-events:none;font-size:14px;letter-spacing:.01em}#bA span{font-size:17px!important}#bX svg{width:50%;height:50%}
+#touch button.on{background:rgba(201,71,43,.65)}
+#bA{width:96px;height:96px;right:22px;bottom:34px;background:rgba(201,71,43,.5)!important}#bA.on{background:rgba(225,90,58,.9)!important}
+#bP{width:70px;height:70px;right:126px;bottom:26px}#bG{width:70px;height:70px;right:118px;bottom:106px}#bL{width:70px;height:70px;right:38px;bottom:142px}
+#bR{width:64px;height:64px;right:204px;bottom:36px;--p:0}#bR::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#ff7f55 calc(var(--p)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 90%);mask:radial-gradient(closest-side,transparent 88%,#000 90%);pointer-events:none}#bR.full{background:rgba(201,71,43,.75);animation:thr .7s infinite alternate}@keyframes thr{to{transform:scale(1.09)}}
+#bX{width:46px;height:46px;right:12px;top:max(10px,env(safe-area-inset-top))}
+@media(pointer:coarse){[data-s=play] #touch{display:block}#keys{display:none}#me{left:16px;bottom:auto;top:max(12px,env(safe-area-inset-top));width:min(30vw,230px)}#tip{bottom:auto;top:34%}#cb{right:18px}}
+@media(pointer:coarse) and (orientation:portrait){#me{width:calc(50vw - 62px)}#cnt{left:50%}#msg{top:19%}#cb{top:15%}#stick{left:84px;bottom:150px}#bA{bottom:88px}#bP{bottom:72px;right:124px}#bG{bottom:154px;right:112px}#bL{bottom:194px;right:30px}#bR{right:46px;bottom:14px;width:60px;height:60px}#rg span{display:none}}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:480px){#cb{top:8px;right:86px}#cb .n{font-size:38px}#cb small{font-size:15px}}
+@media(max-height:480px){#title h1,#load h1{font-size:84px}#title p{margin:6px 0 12px}#over h2,#pause h2{font-size:50px}#over,#pause{gap:9px;padding:20px 40px}#stats b{font-size:30px}#cnt .n{font-size:48px}#cr{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important}#msg.on{animation:msg 2.9s both!important}}
+</style>
+</head>
+<body data-s="load">
+<canvas id="c"></canvas>
+<div id="load"><h1>Silverback</h1><p>Bringing in the hundred <span id="pc">0%</span></p><div class="bar"><i></i></div></div>
+<section id="title" class="scr"><h1>Silverback</h1><p>One hundred men, no weapons. One gorilla, no patience. Settle it.</p>
+<div class="row"><button class="go" id="go">Be the gorilla</button><button class="alt" id="watch">Watch it play out</button><button class="txt snd">Sound on</button><span id="best"></span></div>
+<div id="keys">WASD move, Shift charge, mouse to look. Left click swipe, right click grab and throw, E ground pound, Space leap, Q chest beat when full.</div>
+<details id="cr"><summary>Credits</summary>Gorilla, clothing, arena and rainforest made in Blender for this game. Men: MakeHuman base body, CC0. Motion: Carnegie Mellon University motion capture database, mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. Engine: three.js.</details></section>
+<div class="hud" id="cnt"><div class="n">100</div><small>men standing</small></div>
+<div class="hud" id="me"><div class="bar" id="hp"><i></i></div><div class="bar" id="st"><i></i></div><div id="rg"><span>Rage</span><div class="bar"><i></i></div></div></div>
+<div class="hud" id="cb"><div class="n"></div><small>in a row</small></div>
+<div class="hud" id="msg"><h2></h2></div><div class="hud" id="tip"></div>
+<div id="touch"><div id="stick"><div id="nub"></div></div>
+<button id="bR" aria-label="Chest beat"><svg viewBox="0 0 24 24"><path d="M4 9v6M8 6v12M12 3v18M16 6v12M20 9v6"/></svg><span>Roar</span></button>
+<button id="bP" aria-label="Ground pound"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5M3 20h4M10 20h4M17 20h4"/></svg><span>Pound</span></button>
+<button id="bG" aria-label="Grab and throw"><svg viewBox="0 0 24 24"><path d="M7 12V6a1.700 1.700 0 0 1 3.400 0v5M10.400 10V4.500a1.700 1.700 0 0 1 3.400 0V11M13.800 11V6a1.700 1.700 0 0 1 3.400 0v8c0 4-2 7-6 7-3 0-4.500-1.500-6-4l-2-3.500c-.8-1.500 1-2.700 2.200-1.500L7 14"/></svg><span>Grab</span></button>
+<button id="bL" aria-label="Leap"><svg viewBox="0 0 24 24"><path d="M4 19c2-9 8-13 15-12M14 3l5 4-4 5"/></svg><span>Leap</span></button>
+<button id="bA" aria-label="Swipe"><svg viewBox="0 0 24 24"><path d="M5 4c1 7 4 12 10 16M10 3c1 6 3 10 8 13M15 3c.5 4 2 6.500 5 9"/></svg><span>Swipe</span></button>
+<button id="bX" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<section id="pause" class="scr"><h2>Catching breath</h2><label>Look speed <input id="sens" type="range" min=".4" max="2.2" step=".05" value="1"></label><div class="row"><button class="go" id="resume">Back in</button><button class="alt" id="restart">Start over</button><button class="txt snd">Sound on</button><button class="txt" id="quit">Leave</button></div></section>
+<section id="over" class="scr"><h2></h2><p></p><div id="stats"></div><div class="row"><button class="go" id="again">Fight again</button><button class="alt" id="home">Title screen</button></div></section>
+<section id="film" class="scr"><button id="wBack">Back</button><button id="wNext">Next shot</button></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
